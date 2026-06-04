@@ -1,0 +1,1 @@
+import{E as r,Y as t,bj as s,Z as d}from"./index-nfXK6UXp.js";const a=e=>t("/order/create",e),c=e=>s("/order/update",e),i=e=>d(`/order/delete/${e}`),g=e=>r(`/order/detail/${e}`),n=e=>r("/order/list",e),O=e=>r("/order/my-orders",e),l=e=>r("/order/hot",e),p=()=>r("/order-guide/list");export{g as a,l as b,a as c,p as d,O as e,i as f,n as g,c as u};

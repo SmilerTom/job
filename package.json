@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "start": "node server.mjs",
+    "mirror": "node scripts/mirror-assets.mjs",
+    "check": "node scripts/visual-check.mjs"
+  },
+  "private": true,
+  "type": "module"
+}

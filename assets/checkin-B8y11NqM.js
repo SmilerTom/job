@@ -1,0 +1,1 @@
+import{E as n,Y as t}from"./index-nfXK6UXp.js";function c(){return n("/checkin/status")}function r(){return t("/checkin/do")}function i(e=10){return n("/checkin/leaderboard",{limit:e})}function o(e){return n("/checkin/calendar",e?{year:e}:{})}export{i as a,o as b,r as d,c as g};

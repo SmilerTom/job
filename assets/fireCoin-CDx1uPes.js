@@ -1,0 +1,1 @@
+import{E as r,Y as i}from"./index-nfXK6UXp.js";const s=()=>r("/fire-coin/balance"),a=()=>r("/fire-coin/packages"),c=e=>i("/fire-coin/recharge",{packageId:e}),n=e=>r("/fire-coin/order/status",{orderNo:e}),t=e=>r("/fire-coin/records",e),g=()=>r("/fire-coin/rules");export{a,t as b,g as c,c as d,s as g,n as q};

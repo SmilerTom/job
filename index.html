@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="星聘网 - 面向中国求职者的远程、出海与 AI 新职业招聘平台">
+    <title>星聘网 - 远程出海与 AI 新职业招聘平台</title>
+    <link rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230f172a'/%3E%3Cpath%20d='M18%2044V20h28v24H18Zm5-5h18V25H23v14Zm4-3h10v-4H27v4Z'%20fill='%2338bdf8'/%3E%3Cpath%20d='M23%2018v-4h18v4'%20fill='none'%20stroke='%23f97316'%20stroke-width='4'%20stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" data-route="home" aria-label="星聘网首页"><span class="brand-mark">直聘</span><span class="brand-name" aria-hidden="true"><span class="brand-char">星</span><span class="brand-char">聘</span><span class="brand-char">网</span></span></a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="/jobs" data-route="jobs">职位</a>
+          <a href="/companies" data-route="companies">企业</a>
+          <a href="/career" data-route="career">求职者</a>
+          <a href="/employer" data-route="employer">企业招聘</a>
+          <a href="/guide" data-route="guide">招聘指南</a>
+          <a href="/contact" data-route="contact">联系我们</a>
+        </nav>
+        <div class="theme-picker top-theme-picker" aria-label="样式主题">
+          <span>样式</span>
+          <button class="theme-option active" type="button" data-theme="plain">普通</button>
+          <button class="theme-option" type="button" data-theme="aurora">极光</button>
+          <button class="theme-option" type="button" data-theme="solar">鎏金</button>
+          <button class="theme-option" type="button" data-theme="ice">冰蓝</button>
+          <button class="theme-option" type="button" data-theme="neon">霓虹</button>
+        </div>
+        <div class="nav-actions">
+          <button class="ghost-btn" type="button" data-open-publish>发布职位</button>
+          <a class="primary-btn link-btn" href="/career" data-route="career">简历中心</a>
+        </div>
+      </header>
+      <main>
+        <section class="workspace page-section" data-pages="home jobs">
+          <div class="search-panel">
+            <div>
+              <h1>找远程、出海与 AI 工作，先和招聘方直接聊</h1>
+              <p class="hero-subtitle">按职位匹配、招聘方活跃度和沟通进度组织机会，减少盲投等待</p>
+            </div>
+            <form class="search-form" id="search-form">
+              <label class="field"><span>关键词</span><input id="keyword" type="search" placeholder="远程、AI、出海、岗位、技能"></label>
+              <label class="field"><span>地区</span><select id="city"><option value="">全部地区</option></select></label>
+              <label class="field"><span>类型</span><select id="type"><option value="">全部类型</option></select></label>
+              <label class="field"><span>薪资</span><select id="salary"><option value="">不限薪资</option><option value="0-10">10K以下</option><option value="10-20">10-20K</option><option value="20-30">20-30K</option><option value="30-999">30K以上</option></select></label>
+              <button class="primary-btn search-btn" type="submit">搜索职位</button>
+            </form>
+            <div class="advanced-filters" id="advanced-filters" aria-label="高级筛选">
+              <label class="mini-field"><span>经验</span><select id="experience"><option value="">不限经验</option></select></label>
+              <label class="mini-field"><span>学历</span><select id="education"><option value="">不限学历</option></select></label>
+              <label class="mini-field"><span>排序</span><select id="sort"><option value="match">推荐排序</option><option value="latest">最新发布</option><option value="salary">薪资优先</option></select></label>
+            </div>
+            <div class="quick-filters" id="quick-filters" aria-label="热门方向"></div>
+            <div class="direct-summary" id="direct-summary" aria-label="直聊数据概览"></div>
+          </div>
+          <aside class="market-card" id="insights">
+            <div class="market-grid" id="market-stats"></div>
+            <div class="market-sources" id="market-sources"></div>
+          </aside>
+        </section>
+        <section class="home-section page-section" id="home-overview" data-pages="home">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">直聊工作台</p>
+              <h2>像直聘产品一样围绕沟通推进求职招聘</h2>
+            </div>
+          </div>
+          <div class="direct-hub" id="direct-hub"></div>
+          <div class="home-route-grid">
+            <a class="route-card route-card-primary" href="/jobs" data-route="jobs"><span class="route-icon">聊</span><div><h3>直接开聊</h3><p>按匹配度、活跃度和推荐理由筛选职位。</p></div><strong id="home-job-count">0</strong><span class="route-meter"><i></i></span></a>
+            <a class="route-card" href="/companies" data-route="companies"><span class="route-icon">企</span><div><h3>看招聘方</h3><p>按公开职位归并企业、岗位和沟通线索。</p></div><strong id="home-company-count">0</strong><span class="route-meter"><i></i></span></a>
+            <a class="route-card" href="/career" data-route="career"><span class="route-icon">简</span><div><h3>求职进度</h3><p>收藏、开聊、投递和隐私屏蔽统一管理。</p></div><strong id="home-apply-count">0</strong><span class="route-meter"><i></i></span></a>
+            <a class="route-card" href="/employer" data-route="employer"><span class="route-icon">招</span><div><h3>招聘看板</h3><p>发布职位，跟进候选人线索和约面阶段。</p></div><strong id="home-employer-count">0</strong><span class="route-meter"><i></i></span></a>
+          </div>
+        </section>
+        <section class="dashboard-section page-section" id="career-center" data-pages="career">
+          <div class="workspace-card seeker-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">求职者中心</p>
+                <h2>远程机会、收藏与投递一屏管理</h2>
+              </div>
+              <button class="ghost-btn compact" type="button" data-open-resume>完善简历</button>
+            </div>
+            <div class="dashboard-grid" id="seeker-dashboard"></div>
+          </div>
+          <aside class="workspace-card dashboard-side" id="seeker-insights" aria-label="求职者推荐"></aside>
+        </section>
+        <section class="dashboard-section page-section" id="employer-center" data-pages="employer">
+          <div class="workspace-card employer-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">企业招聘工作台</p>
+                <h2>真实职位、候选人线索与转化</h2>
+              </div>
+              <div class="section-actions"><button class="ghost-btn compact" type="button" data-open-company-profile>企业信息</button><button class="primary-btn compact" type="button" data-open-publish>发布职位</button></div>
+            </div>
+            <div class="dashboard-grid" id="employer-dashboard"></div>
+          </div>
+          <aside class="workspace-card dashboard-side" id="employer-insights" aria-label="企业招聘洞察"></aside>
+        </section>
+        <section class="board page-section" id="jobs" data-pages="jobs">
+          <div class="job-column">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">直聊职位</p>
+                <h2 id="result-title">正在加载职位</h2>
+              </div>
+              <button class="ghost-btn compact" id="clear-filters" type="button">清除筛选</button>
+            </div>
+            <div class="job-list" id="job-list"></div>
+          </div>
+        </section>
+        <section class="detail-page page-section" id="job-detail-page" data-pages="job-detail">
+          <div class="detail-page-card job-detail-body" id="job-detail" aria-live="polite"></div>
+        </section>
+        <section class="detail-page page-section" id="company-detail-page" data-pages="company-detail">
+          <div class="detail-page-card company-detail-body" id="company-detail" aria-live="polite"></div>
+        </section>
+        <section class="content-section mature-section page-section" id="notice-board" data-pages="guide">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">远程求职安全与效率</p>
+              <h2>海外公开职位查看提醒</h2>
+            </div>
+          </div>
+          <div class="content-grid" id="notice-grid"></div>
+        </section>
+        <section class="content-section page-section" id="hiring-kit" data-pages="guide">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">职位方向</p>
+              <h2>远程、出海与 AI 相关入口</h2>
+            </div>
+          </div>
+          <div class="category-grid" id="category-grid"></div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">求职人群</p>
+              <h2>适合关注海外机会的人群</h2>
+            </div>
+          </div>
+          <div class="content-grid" id="candidate-grid"></div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">招聘方案</p>
+              <h2>从真实职位发布到候选人跟进</h2>
+            </div>
+            <button class="primary-btn compact" type="button" data-open-publish>立即发布</button>
+          </div>
+          <div class="content-grid" id="segment-grid"></div>
+          <div class="content-grid two" id="city-grid"></div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">平台服务</p>
+              <h2>公开职位源、投递提醒、安全核验与企业主页</h2>
+            </div>
+          </div>
+          <div class="service-grid" id="service-grid"></div>
+          <div class="playbook-grid" id="playbook-grid"></div>
+        </section>
+        <section class="split-section page-section" data-pages="companies">
+          <div class="companies" id="companies">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">企业精选</p>
+                <h2>公开来源中的招聘团队</h2>
+              </div>
+            </div>
+            <div class="company-grid" id="company-grid"></div>
+          </div>
+          <div class="talent-panel" id="talent">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">人才库</p>
+                <h2>岗位能力热度</h2>
+              </div>
+            </div>
+            <div class="skill-list" id="skill-list"></div>
+          </div>
+        </section>
+        <section class="policy-section page-section" id="platform-rules" data-pages="contact">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">平台规则</p>
+              <h2>协议、隐私与招聘安全说明</h2>
+            </div>
+          </div>
+          <div class="policy-grid" id="policy-grid"></div>
+        </section>
+        <section class="contact-section page-section" id="contact-us" data-pages="contact">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">联系我们</p>
+              <h2>邮箱与工作时间</h2>
+            </div>
+          </div>
+          <div class="contact-grid" id="contact-grid"></div>
+        </section>
+        <footer class="site-footer" id="site-footer">
+          <div>
+            <strong>星聘网</strong>
+            <p>公开远程职位展示、职位安全提醒、企业自发布与求职招聘流程管理。</p>
+          </div>
+          <nav id="legal-links" aria-label="站点协议"></nav>
+        </footer>
+      </main>
+      <div class="modal" id="publish-modal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+          <button class="modal-close" type="button" aria-label="关闭发布职位" data-close-publish>×</button>
+          <p class="eyebrow">企业发布</p>
+          <h2 id="publish-title">发布职位</h2>
+          <p class="modal-intro">按“基本信息、岗位要求、联系方式”补齐后会即时加入职位列表，适合发布真实远程、出海或 AI 相关岗位。</p>
+          <div class="publish-steps" aria-label="发布流程"><span>1 基本信息</span><span>2 岗位要求</span><span>3 联系方式</span><span>4 发布预览</span></div>
+          <form class="publish-form" id="publish-form">
+            <label class="field"><span>职位名称</span><input name="title" required placeholder="例如 AI 产品经理 / 海外运营"></label>
+            <label class="field"><span>公司名称</span><input name="company" required placeholder="请输入公司全称"></label>
+            <label class="field"><span>地区</span><input name="city" required placeholder="中国远程 / 新加坡 / 北美"></label>
+            <label class="field"><span>薪资</span><input name="salary" required placeholder="15-30K / USD 4k-6k"></label>
+            <label class="field"><span>行业</span><input name="industry" required placeholder="例如 AI 应用 / 跨境电商"></label>
+            <label class="field"><span>学历</span><select name="education"><option>不限</option><option>高中/中专</option><option>大专</option><option>本科</option><option>本科在读</option><option>硕士</option></select></label>
+            <label class="field"><span>类型</span><select name="type"><option>全职</option><option>兼职</option><option>合同制</option><option>实习</option><option>临时工</option></select></label>
+            <label class="field"><span>经验</span><input name="level" required placeholder="3-5年"></label>
+            <label class="field"><span>办公方式</span><select name="remote"><option>到岗</option><option>混合办公</option><option>远程</option><option>轮班</option></select></label>
+            <label class="field"><span>招聘人数</span><input name="headcount" required placeholder="例如 3人 / 若干"></label>
+            <label class="field"><span>截止时间</span><input name="deadline" required placeholder="例如 长期有效 / 2026-06-30"></label>
+            <label class="field"><span>岗位标签</span><input name="tags" required placeholder="远程, AI, 英语, SaaS"></label>
+            <label class="field"><span>福利标签</span><input name="benefits" required placeholder="远程办公, 弹性时间, 绩效奖金"></label>
+            <label class="field"><span>联系人</span><input name="contact" required placeholder="例如 王经理"></label>
+            <label class="field"><span>联系方式</span><input name="contactMethod" required placeholder="站内沟通 / 手机 / 邮箱"></label>
+            <label class="field wide"><span>职位亮点</span><textarea name="summary" required placeholder="一句话说明岗位价值"></textarea></label>
+            <label class="field wide"><span>岗位详情</span><textarea name="detail" required placeholder="补充业务背景、团队方向和候选人画像"></textarea></label>
+            <div class="publish-actions"><span id="publish-feedback" aria-live="polite"></span><button class="primary-btn" type="submit">发布并预览</button></div>
+          </form>
+        </div>
+      </div>
+      <div class="modal" id="resume-modal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resume-title">
+          <button class="modal-close" type="button" aria-label="关闭简历资料" data-close-resume>×</button>
+          <p class="eyebrow">求职资料</p>
+          <h2 id="resume-title">完善简历</h2>
+          <p class="modal-intro">这里保存的是你自己填写的求职资料，用于本机预览简历完整度和求职目标。</p>
+          <form class="publish-form" id="resume-form">
+            <label class="field"><span>姓名</span><input name="name" placeholder="请输入姓名"></label>
+            <label class="field"><span>联系方式</span><input name="contact" placeholder="邮箱 / 手机 / 微信"></label>
+            <label class="field"><span>目标岗位</span><input name="target" placeholder="AI 产品经理 / 海外运营"></label>
+            <label class="field"><span>期望地区</span><input name="location" placeholder="中国远程 / 新加坡 / 北美"></label>
+            <label class="field"><span>经验年限</span><input name="experience" placeholder="3年 / 5年以上"></label>
+            <label class="field"><span>学历</span><input name="education" placeholder="本科 / 硕士 / 不限"></label>
+            <label class="field wide"><span>核心技能</span><input name="skills" placeholder="远程协作, 英语沟通, AI 工具, SaaS"></label>
+            <label class="field wide"><span>个人简介</span><textarea name="summary" placeholder="概括你的经验、作品、行业方向和求职偏好"></textarea></label>
+            <div class="publish-actions"><span id="resume-feedback" aria-live="polite"></span><button class="primary-btn" type="submit">保存简历</button></div>
+          </form>
+        </div>
+      </div>
+      <div class="modal" id="company-profile-modal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="company-profile-title">
+          <button class="modal-close" type="button" aria-label="关闭企业资料" data-close-company-profile>×</button>
+          <p class="eyebrow">企业资料</p>
+          <h2 id="company-profile-title">完善企业信息</h2>
+          <p class="modal-intro">这里保存企业自填资料，用于企业招聘工作台展示，不会伪造成公开数据源。</p>
+          <form class="publish-form" id="company-profile-form">
+            <label class="field"><span>企业名称</span><input name="name" placeholder="请输入企业全称"></label>
+            <label class="field"><span>行业方向</span><input name="industry" placeholder="AI 应用 / 跨境电商"></label>
+            <label class="field"><span>团队规模</span><input name="scale" placeholder="10-50人 / 100-499人"></label>
+            <label class="field"><span>办公地区</span><input name="location" placeholder="中国远程 / 上海 / 新加坡"></label>
+            <label class="field"><span>官网或主页</span><input name="website" placeholder="https://"></label>
+            <label class="field"><span>招聘联系人</span><input name="contact" placeholder="HR / 创始人 / 招聘负责人"></label>
+            <label class="field wide"><span>招聘邮箱</span><input name="email" placeholder="hr@example.com"></label>
+            <label class="field wide"><span>企业简介</span><textarea name="summary" placeholder="说明业务方向、团队特点、远程协作方式和候选人要求"></textarea></label>
+            <div class="publish-actions"><span id="company-profile-feedback" aria-live="polite"></span><button class="primary-btn" type="submit">保存企业信息</button></div>
+          </form>
+        </div>
+      </div>
+      <div class="modal" id="chat-modal" aria-hidden="true">
+        <div class="modal-card chat-card" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+          <button class="modal-close" type="button" aria-label="关闭沟通窗口" data-close-chat>×</button>
+          <p class="eyebrow">直聊沟通</p>
+          <h2 id="chat-title">与招聘方沟通</h2>
+          <p class="modal-intro" id="chat-subtitle">职位信息</p>
+          <div class="chat-thread" id="chat-thread" aria-live="polite"></div>
+          <form class="chat-form" id="chat-form">
+            <input id="chat-input" type="text" placeholder="输入核心经验、到岗时间或期望薪资" required>
+            <button class="primary-btn" type="submit">发送</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import{E as e}from"./index-nfXK6UXp.js";function r(){return e("/wechat/oauth/qrcode")}function a(t){return e("/wechat/oauth/authorize-url",{state:t})}function o(t){return e(`/wechat/oauth/check/${t}`)}export{a,o as c,r as g};
