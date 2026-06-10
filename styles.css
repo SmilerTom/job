@@ -101,13 +101,13 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .home-section{max-width:1240px;margin:0 auto;padding:0 40px 28px}
 .direct-hub{display:grid;grid-template-columns:1.1fr 1.2fr 1fr;gap:14px;margin:0 0 14px}
 .direct-hub article{position:relative;display:grid;gap:8px;min-height:116px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:18px;overflow:hidden}
-.direct-hub article:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--shine);background-size:240% 100%;animation:railFlow 5s linear infinite}
+.direct-hub article:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--shine-a),var(--shine-b),var(--shine-c));background-size:220% 100%;opacity:.5;animation:railFlow 6.2s linear infinite}
 .direct-hub strong{position:relative;color:#f8fafc;font-size:18px}
 .direct-hub p{position:relative;margin:0;color:#aeb7c6;font-size:13px;line-height:1.55}
 .direct-dot{position:relative;width:10px;height:10px;border-radius:999px;background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.12)}
 .home-route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .route-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:12px;min-height:170px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.18);transition:border-color .2s,transform .2s,box-shadow .2s}
-.route-card:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--shine);background-size:240% 100%;animation:railFlow 5s linear infinite}
+.route-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--shine-a),var(--shine-b),var(--shine-c));background-size:220% 100%;opacity:.5;animation:railFlow 6.2s linear infinite}
 .route-card:hover{border-color:transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--shine) border-box;background-size:100% 100%,240% 240%;animation:borderFlow 2.4s linear infinite;transform:translateY(-3px);box-shadow:0 18px 36px var(--glow)}
 .route-card h3{margin:0 0 8px;color:#f8fafc;font-size:20px}
 .route-card p{margin:0;color:#aeb7c6;line-height:1.55;font-size:13px}
@@ -133,7 +133,7 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .pipeline-row strong{margin:0;color:#f8fafc;font-size:20px}
 .dashboard-side{align-self:start;display:grid;gap:16px;overflow:hidden}
 .side-block{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);padding:16px;overflow:hidden}
-.side-block:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--shine);background-size:240% 100%;animation:railFlow 5.8s linear infinite}
+.side-block:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--shine-a),var(--shine-b),var(--shine-c));background-size:220% 100%;opacity:.48;animation:railFlow 6.4s linear infinite}
 .side-block h3{position:relative;margin:0 0 12px;color:#f4f4f4;font-size:17px}
 .side-block p{position:relative;margin:0;color:#a7b0c0;font-size:13px;line-height:1.6}
 .side-list,.check-list{position:relative;display:grid;gap:10px;margin:0;padding:0;list-style:none}
@@ -167,10 +167,10 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .job-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .job-card{position:relative;display:grid;gap:16px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);color:inherit;text-align:left;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s}
 .job-card:before{content:"";position:absolute;inset:0 auto 0 -100%;width:100%;background:linear-gradient(90deg,transparent,rgba(255,79,216,.08),rgba(125,211,252,.06),transparent);transition:left .55s}
-.job-card.active{border-color:var(--shine-border);box-shadow:0 8px 24px rgba(148,163,184,.1);transform:translateY(-1px)}
-.job-card:hover:before{left:100%}
-.job-card:hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;box-shadow:0 10px 30px rgba(255,79,216,.08);transform:translateY(-2px)}
-.job-card:hover:after{animation:lightSweep 1.45s ease}
+.job-card.active{border-color:var(--line);box-shadow:0 6px 18px rgba(0,0,0,.16);transform:none}
+.job-card:not(.card-has-cells):hover:before{left:100%}
+.job-card:not(.card-has-cells):hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;box-shadow:0 10px 30px rgba(255,79,216,.08);transform:translateY(-2px)}
+.job-card:not(.card-has-cells):hover:after{animation:lightSweep 1.45s ease}
 .job-card h3{position:relative;margin-bottom:10px;color:#f4f4f4;font-size:20px}
 .job-card p{position:relative;color:#cfcfcf;line-height:1.65}
 .job-card-head{position:relative;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
@@ -198,7 +198,7 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .detail-top h2{margin:0 0 8px;color:#f4f4f4;font-size:22px}
 .detail-page{max-width:1040px;margin:0 auto;padding:36px 40px 58px}
 .detail-page-card{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 18px rgba(0,0,0,.24);padding:24px}
-.detail-page-card:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--shine);background-size:240% 100%;animation:railFlow 5.8s linear infinite}
+.detail-page-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--shine-a),var(--shine-b),var(--shine-c));background-size:220% 100%;opacity:.5;animation:railFlow 6.4s linear infinite}
 .detail-toolbar{position:relative;display:flex;justify-content:space-between;gap:10px;margin-bottom:18px}
 .toolbar-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
 .job-detail-body p{color:#cfcfcf;line-height:1.7}
@@ -236,9 +236,10 @@ body[data-route=companies] .split-section,body[data-route=career] .dashboard-sec
 .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
 .content-card,.category-card,.service-card,.playbook-card{position:relative;overflow:hidden;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .2s,transform .2s}
-.content-card:before,.category-card:before,.service-card:before,.playbook-card:before,.company-card:before,.policy-card:before,.contact-card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--shine);background-size:240% 100%;opacity:.86;animation:railFlow 5.8s linear infinite}
-.content-card:hover,.category-card:hover,.service-card:hover,.playbook-card:hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;transform:translateY(-3px)}
-.content-card:hover:after,.category-card:hover:after,.service-card:hover:after,.playbook-card:hover:after{animation:lightSweep 1.35s ease}
+.content-card:before,.category-card:before,.service-card:before,.playbook-card:before,.company-card:before,.policy-card:before,.contact-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--shine-a),var(--shine-b),var(--shine-c));background-size:220% 100%;opacity:.48;animation:railFlow 6.4s linear infinite}
+.card-framed:hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;transform:translateY(-3px)}
+.card-framed:hover:after{animation:lightSweep 1.35s ease}
+.card-has-cells:hover{border-color:var(--line);background:var(--panel-2);box-shadow:none;transform:none;animation:none}
 .card-symbol{position:relative;display:grid;place-items:center;width:42px;height:42px;margin-bottom:14px;border-radius:12px;background:var(--shine-soft);border:1px solid var(--shine-border);color:#f8fafc;font-size:17px;font-weight:900;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 .category-title-box{position:relative;display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:42px;margin-bottom:14px;border:1px solid var(--shine-border);border-radius:12px;background:var(--shine-soft);padding:0 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 .category-card .category-title-box h3{margin:0;color:#f8fafc;font-size:18px;line-height:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -255,7 +256,8 @@ body[data-route=companies] .split-section,body[data-route=career] .dashboard-sec
 .company-card{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);color:inherit;text-align:left;font:inherit;padding:18px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s}
 .company-card:focus-visible{outline:3px solid var(--shine-border);outline-offset:3px}
 .company-card:hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;transform:translateY(-3px)}
-.company-card:hover:after{animation:lightSweep 1.35s ease}
+.company-card.card-has-cells:hover{border-color:var(--line);background:var(--panel-2);box-shadow:none;transform:none;animation:none}
+.company-card:not(.card-has-cells):hover:after{animation:lightSweep 1.35s ease}
 .company-card-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .company-card-top strong{color:#f8fafc;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.045);white-space:nowrap}
 .company-card h3{color:#f4f4f4;font-size:18px;margin:12px 0 8px}
@@ -405,8 +407,8 @@ body.theme-plain .skill-mini button:hover{background:#eff6ff;border-color:#60a5f
 body.theme-plain .side-actions a,body.theme-plain .side-actions button{background:#fff;border-color:#bfdbfe;color:#2563eb}
 body.theme-plain .side-actions a:hover,body.theme-plain .side-actions button:hover{background:#eff6ff;border-color:#60a5fa;color:#1d4ed8}
 body.theme-plain .job-card{background:#fff;border-color:#e3ecef;box-shadow:0 6px 18px rgba(31,48,58,.04)}
-body.theme-plain .job-card.active{border-color:#60a5fa;box-shadow:0 10px 24px rgba(96,165,250,.12)}
-body.theme-plain .job-card:hover{background:#fff;border-color:#60a5fa;animation:none;box-shadow:0 12px 26px rgba(96,165,250,.12)}
+body.theme-plain .job-card.active{border-color:#e3ecef;box-shadow:0 6px 18px rgba(31,48,58,.04)}
+body.theme-plain .job-card:not(.card-has-cells):hover{background:#fff;border-color:#60a5fa;animation:none;box-shadow:0 12px 26px rgba(96,165,250,.12)}
 body.theme-plain .job-card h3,body.theme-plain .company-card h3,body.theme-plain .content-card h3,body.theme-plain .category-card h3,body.theme-plain .service-card h3,body.theme-plain .playbook-card h3,body.theme-plain .policy-card h3{color:#17212b}
 body.theme-plain .category-card .category-title-box h3{margin:0;color:#2563eb}
 body.theme-plain .job-card p,body.theme-plain .job-detail-body p,body.theme-plain .company-card p,body.theme-plain .content-card p,body.theme-plain .service-card p,body.theme-plain .playbook-card p,body.theme-plain .policy-card p{color:#64727f}
@@ -433,7 +435,8 @@ body.theme-plain .similar-list button{background:#fff;border-color:#e3ecef;color
 body.theme-plain .similar-list button:hover{background:#eff6ff;border-color:#60a5fa}
 body.theme-plain .similar-list strong{color:#3b82f6}
 body.theme-plain .content-card,body.theme-plain .category-card,body.theme-plain .service-card,body.theme-plain .playbook-card,body.theme-plain .company-card,body.theme-plain .policy-card{background:#fff;border-color:#e3ecef;box-shadow:0 6px 18px rgba(31,48,58,.04)}
-body.theme-plain .content-card:hover,body.theme-plain .category-card:hover,body.theme-plain .service-card:hover,body.theme-plain .playbook-card:hover,body.theme-plain .company-card:hover,body.theme-plain .policy-card:hover{background:#fff;border-color:#60a5fa;animation:none;box-shadow:0 12px 26px rgba(96,165,250,.12)}
+body.theme-plain .card-framed:hover,body.theme-plain .policy-card:hover{background:#fff;border-color:#60a5fa;animation:none;box-shadow:0 12px 26px rgba(96,165,250,.12)}
+body.theme-plain .card-has-cells:hover,body.theme-plain .company-card.card-has-cells:hover{background:#fff;border-color:#e3ecef;animation:none;box-shadow:0 6px 18px rgba(31,48,58,.04);transform:none}
 body.theme-plain .policy-card ul{color:#65727e}
 body.theme-plain .content-card-head span,body.theme-plain .service-card strong,body.theme-plain .playbook-card strong{color:#3b82f6;animation:none}
 body.theme-plain .company-card-top strong{background:#f8fbff;border-color:#dbeafe;color:#2563eb}
@@ -478,9 +481,9 @@ body.theme-plain .brand-mark:after,body.theme-plain .primary-btn:after,body.them
 body.theme-plain .primary-btn:hover{border:2px solid transparent;background:linear-gradient(#2563eb,#2563eb) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 1.9s linear infinite;color:#fff;box-shadow:0 0 0 1px rgba(37,99,235,.3),0 10px 24px rgba(37,99,235,.24),0 0 24px rgba(37,99,235,.22)}
 body.theme-plain .ghost-btn:hover,body.theme-plain .theme-option:hover,body.theme-plain .filter-chip:hover,body.theme-plain .filter-chip.active,body.theme-plain .role-links button:hover,body.theme-plain .similar-list button:hover{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 1.9s linear infinite;color:#2563eb;box-shadow:0 0 18px rgba(37,99,235,.16)}
 body.theme-plain .job-column:hover,body.theme-plain .companies:hover,body.theme-plain .talent-panel:hover,body.theme-plain .workspace-card:hover,body.theme-plain .stat:hover{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 2.1s linear infinite;box-shadow:0 14px 34px rgba(31,48,58,.07),0 0 24px rgba(37,99,235,.18)}
-body.theme-plain .job-card.active,body.theme-plain .job-card:hover,body.theme-plain .content-card:hover,body.theme-plain .category-card:hover,body.theme-plain .service-card:hover,body.theme-plain .playbook-card:hover,body.theme-plain .company-card:hover,body.theme-plain .policy-card:hover{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 2.1s linear infinite;box-shadow:0 0 0 1px rgba(37,99,235,.14),0 12px 28px rgba(96,165,250,.16),0 0 26px rgba(37,99,235,.2)}
-body.theme-plain .job-card:before{display:block;background:linear-gradient(90deg,transparent,rgba(37,99,235,.16),rgba(34,211,238,.16),transparent)}
-body.theme-plain .primary-btn:hover:after,body.theme-plain .ghost-btn:hover:after,body.theme-plain .filter-chip:hover:after,body.theme-plain .filter-chip.active:after,body.theme-plain .theme-option:hover:after,body.theme-plain .stat:hover:after,body.theme-plain .job-card:hover:after,body.theme-plain .job-card.active:after,body.theme-plain .company-card:hover:after,body.theme-plain .content-card:hover:after,body.theme-plain .category-card:hover:after,body.theme-plain .service-card:hover:after,body.theme-plain .playbook-card:hover:after,body.theme-plain .policy-card:hover:after,body.theme-plain .modal-close:hover:after{display:block;animation:lightSweep 1.35s ease}
+body.theme-plain .job-card:not(.card-has-cells):hover,body.theme-plain .card-framed:hover,body.theme-plain .policy-card:hover{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 2.1s linear infinite;box-shadow:0 0 0 1px rgba(37,99,235,.14),0 12px 28px rgba(96,165,250,.16),0 0 26px rgba(37,99,235,.2)}
+body.theme-plain .job-card:not(.card-has-cells):before{display:block;background:linear-gradient(90deg,transparent,rgba(37,99,235,.16),rgba(34,211,238,.16),transparent)}
+body.theme-plain .primary-btn:hover:after,body.theme-plain .ghost-btn:hover:after,body.theme-plain .filter-chip:hover:after,body.theme-plain .filter-chip.active:after,body.theme-plain .theme-option:hover:after,body.theme-plain .stat:hover:after,body.theme-plain .job-card:not(.card-has-cells):hover:after,body.theme-plain .card-framed:hover:after,body.theme-plain .policy-card:hover:after,body.theme-plain .modal-close:hover:after{display:block;animation:lightSweep 1.35s ease}
 @media (max-width:1180px){.workspace{grid-template-columns:1fr;gap:34px}.split-section,.dashboard-section,.detail-hero-grid{grid-template-columns:1fr}.boss-contact-card{position:relative;top:auto}.company-grid{grid-template-columns:repeat(2,1fr)}.side-rail{display:none}}
 @media (max-width:1180px){.home-route-grid,.direct-hub,.content-grid,.category-grid,.service-grid,.playbook-grid,.contact-grid,.policy-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:1180px){.nav-links{gap:4px}.nav-links a{padding:8px 10px}.top-theme-picker span{display:none}.theme-option{padding:0 10px}}
