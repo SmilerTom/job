@@ -265,6 +265,8 @@ body[data-route=companies] .split-section,body[data-route=career] .dashboard-sec
 .company-direct-row{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .company-direct-row span{display:grid;gap:4px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.045);padding:10px;color:#a7b0c0;font-size:11px;font-weight:800}
 .company-direct-row strong{color:#f8fafc;font-size:16px}
+.company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag){transition:border-color .18s,background .18s,color .18s,box-shadow .18s}
+.company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):hover,.company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):active{border-color:var(--shine-border);background:var(--shine-soft);color:#fff;box-shadow:0 0 0 1px rgba(192,132,252,.18),0 0 18px rgba(125,211,252,.14)}
 .mini-visual{display:grid;gap:6px;margin:14px 0}
 .mini-visual span{display:block;height:7px;border-radius:999px;background:var(--shine);background-size:220% 220%;animation:shineFlow 6s ease infinite}
 .card-link{position:relative;display:inline-flex;margin-top:14px;color:var(--shine-a);font-size:13px;font-weight:850}
@@ -440,6 +442,8 @@ body.theme-plain .card-has-cells:hover,body.theme-plain .company-card.card-has-c
 body.theme-plain .policy-card ul{color:#65727e}
 body.theme-plain .content-card-head span,body.theme-plain .service-card strong,body.theme-plain .playbook-card strong{color:#3b82f6;animation:none}
 body.theme-plain .company-card-top strong{background:#f8fbff;border-color:#dbeafe;color:#2563eb}
+body.theme-plain .company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):hover,body.theme-plain .company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):active{background:#eff6ff;border-color:#60a5fa;color:#2563eb;box-shadow:0 0 0 1px rgba(96,165,250,.18),0 8px 18px rgba(96,165,250,.14)}
+body.theme-plain .company-card.card-has-cells .company-direct-row span:hover strong,body.theme-plain .company-card.card-has-cells .company-direct-row span:active strong{color:#2563eb}
 body.theme-plain .card-link,body.theme-plain .company-kpi-grid strong,body.theme-plain .company-job-list strong,body.theme-plain .company-job-list em{color:#2563eb}
 body.theme-plain .company-kpi-grid article,body.theme-plain .company-job-list button{background:#f8fbff;border-color:#dbeafe}
 body.theme-plain .company-kpi-grid span,body.theme-plain .company-job-list small{color:#64727f}
