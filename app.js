@@ -23,7 +23,9 @@ const companyProfileForm = $("#company-profile-form");
 const chatForm = $("#chat-form");
 const chatThread = $("#chat-thread");
 const chatInput = $("#chat-input");
-const themes = ["plain", "aurora", "solar", "ice", "neon"];
+const themes = ["plain", "ice"];
+const defaultTheme = "ice";
+const themeStorageKey = "shine-theme-v2";
 const routePaths = { home: "/", jobs: "/jobs", companies: "/companies", career: "/career", employer: "/employer", guide: "/guide", contact: "/contact", "job-detail": "/job", "company-detail": "/company" };
 const pathRoutes = { "/": "home", "/index.html": "home", "/jobs": "jobs", "/companies": "companies", "/career": "career", "/employer": "employer", "/guide": "guide", "/contact": "contact" };
 const hashRoutes = { "#jobs": "jobs", "#companies": "companies", "#talent": "companies", "#career-center": "career", "#employer-center": "employer", "#notice-board": "guide", "#hiring-kit": "guide", "#platform-rules": "contact", "#contact-us": "contact", "#user-agreement": "contact", "#privacy-policy": "contact", "#recruitment-safety": "contact", "#company-verification": "contact" };
@@ -105,11 +107,11 @@ const matches = job => {
 const filteredJobs = () => state.jobs.filter(matches).sort((a, b) => state.filters.sort === "salary" ? moneyRank(b.salary) - moneyRank(a.salary) || weightedMatch(b) - weightedMatch(a) : state.filters.sort === "latest" ? postedRank(b.posted) - postedRank(a.posted) || weightedMatch(b) - weightedMatch(a) : weightedMatch(b) - weightedMatch(a) || moneyRank(b.salary) - moneyRank(a.salary));
 
 function setTheme(theme) {
-  const next = themes.includes(theme) ? theme : "aurora";
+  const next = themes.includes(theme) ? theme : defaultTheme;
   document.body.classList.remove(...themes.map(item => `theme-${item}`));
   document.body.classList.add(`theme-${next}`);
-  localStorage.setItem("shine-theme", next);
-  $$("[data-theme]").forEach(button => button.classList.toggle("active", button.dataset.theme === next));
+  localStorage.setItem(themeStorageKey, next);
+  $$("[data-theme]").forEach(button => { const active = button.dataset.theme === next; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active)); });
 }
 
 function routeFromLocation() {
@@ -213,14 +215,16 @@ function renderDetail(job) {
 
 function renderJobDetailPage(jobId) {
   if (!state.jobs.length) { detail.innerHTML = `<div class="empty">${state.updatedAt === "连接中" ? "正在加载职位详情。" : "暂无数据：当前没有实时职位数据。"}</div>`; return; }
-  const job = state.jobs.find(item => item.id === jobId);
+  const requested = state.jobs.find(item => item.id === jobId);
+  const fallback = visibleJobs().find(item => item.id === state.selectedId) || visibleJobs()[0];
+  const job = requested || fallback;
   if (job) state.selectedId = job.id;
-  renderDetail(job && isBlockedJob(job) ? null : job);
+  renderDetail(requested && isBlockedJob(requested) ? null : job);
 }
 
 function renderCompanies() {
   const companies = state.companies.filter(company => !state.blockedCompanies.has(company.name));
-  $("#company-grid").innerHTML = companies.length ? companies.map(company => { const companyJobs = visibleJobs().filter(job => job.company === company.name); const bestMatch = companyJobs.length ? Math.max(...companyJobs.map(weightedMatch)) : 0; return `<article class="company-card card-has-cells" role="button" tabindex="0" data-company="${esc(company.name)}"><div class="company-card-top"><div class="company-logo company-name-logo">${esc(company.industry)}</div><strong>${esc(company.openings)} 个热招</strong></div><h3>${esc(company.name)}${company.verified ? `<span class="verified-badge">认证</span>` : ""}</h3><p>${esc(company.focus)}</p><div class="company-direct-row"><span><strong>${esc(bestMatch || "暂无")}${bestMatch ? "%" : ""}</strong>最高匹配</span><span><strong>${esc(companyJobs.filter(job => activeLabelFor(job).includes("今日")).length)}</strong>今日活跃</span><span><strong>${esc(companyJobs.filter(job => state.chatThreads[job.id]?.length).length)}</strong>已开聊</span></div><div class="mini-visual"><span style="width:${parseInt(company.responseRate) || Math.min(92, Number(company.openings) * 8 + 20)}%"></span><span style="width:${Math.min(96, Number(company.openings) * 12 || 45)}%"></span><span style="width:${Math.max(36, bestMatch || 68)}%"></span></div><div class="job-meta">${spanList([company.city, company.industry, company.scale, company.stage, company.verification, company.avgReplyTime, responseLabel(company.responseRate)])}</div><div class="tag-row">${(company.perks || []).map(item => `<span class="tag">${esc(item)}</span>`).join("")}</div><span class="card-link">查看企业详情</span></article>`; }).join("") : `<div class="empty">暂无数据：当前实时数据源没有返回企业信息，或企业已被隐私屏蔽。</div>`;
+  $("#company-grid").innerHTML = companies.length ? companies.map(company => { const companyJobs = visibleJobs().filter(job => job.company === company.name); const bestMatch = companyJobs.length ? Math.max(...companyJobs.map(weightedMatch)) : 0; return `<article class="company-card" role="button" tabindex="0" data-company="${esc(company.name)}"><div class="company-card-top"><div class="company-logo company-name-logo">${esc(company.industry)}</div><strong>${esc(company.openings)} 个热招</strong></div><h3>${esc(company.name)}${company.verified ? `<span class="verified-badge">认证</span>` : ""}</h3><p>${esc(company.focus)}</p><div class="company-direct-row"><span><strong>${esc(bestMatch || "暂无")}${bestMatch ? "%" : ""}</strong>最高匹配</span><span><strong>${esc(companyJobs.filter(job => activeLabelFor(job).includes("今日")).length)}</strong>今日活跃</span><span><strong>${esc(companyJobs.filter(job => state.chatThreads[job.id]?.length).length)}</strong>已开聊</span></div><div class="mini-visual"><span style="width:${parseInt(company.responseRate) || Math.min(92, Number(company.openings) * 8 + 20)}%"></span><span style="width:${Math.min(96, Number(company.openings) * 12 || 45)}%"></span><span style="width:${Math.max(36, bestMatch || 68)}%"></span></div><div class="job-meta">${spanList([company.city, company.industry, company.scale, company.stage, company.verification, company.avgReplyTime, responseLabel(company.responseRate)])}</div><div class="tag-row">${(company.perks || []).map(item => `<span class="tag">${esc(item)}</span>`).join("")}</div><span class="card-link">查看企业详情</span></article>`; }).join("") : `<div class="empty">暂无数据：当前实时数据源没有返回企业信息，或企业已被隐私屏蔽。</div>`;
 }
 
 function renderSkills() {
@@ -228,7 +232,7 @@ function renderSkills() {
 }
 
 function renderContent() {
-  $("#category-grid").innerHTML = state.categories.map(category => `<article class="category-card card-has-cells"><div class="category-title-box"><h3>${esc(category.title)}</h3></div><div class="role-links">${category.roles.map(role => `<button type="button" data-keyword="${esc(role)}">${esc(role)}</button>`).join("")}</div></article>`).join("");
+  $("#category-grid").innerHTML = state.categories.map(category => `<article class="category-card"><div class="category-title-box"><h3>${esc(category.title)}</h3></div><div class="role-links">${category.roles.map(role => `<button type="button" data-keyword="${esc(role)}">${esc(role)}</button>`).join("")}</div></article>`).join("");
   $("#candidate-grid").innerHTML = state.candidateTypes.map(item => `<article class="content-card card-has-cells"><div class="card-symbol">${esc(item.title.slice(0, 1))}</div><div class="content-card-head"><h3>${esc(item.title)}</h3><span>${esc(item.tags[0])}</span></div><p>${esc(item.text)}</p><div class="tag-row">${item.tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join("")}</div></article>`).join("");
   $("#segment-grid").innerHTML = state.segments.map(segment => `<article class="content-card card-has-cells"><div class="card-symbol">${esc(segment.title.slice(0, 1))}</div><div class="content-card-head"><h3>${esc(segment.title)}</h3><span>${esc(segment.count)}</span></div><p>${esc(segment.text)}</p><div class="tag-row">${segment.tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join("")}</div></article>`).join("");
   $("#city-grid").innerHTML = state.cities.map(city => `<article class="content-card card-has-cells"><div class="card-symbol">${esc(city.name.slice(0, 1))}</div><div class="content-card-head"><h3>${esc(city.name)}</h3><span>${esc(city.range)}</span></div><p>${esc(city.signal)}</p><div class="tag-row">${city.roles.map(role => `<span class="tag">${esc(role)}</span>`).join("")}</div></article>`).join("");
@@ -593,7 +597,7 @@ companyProfileForm.addEventListener("submit", event => { event.preventDefault();
 chatForm.addEventListener("submit", event => { event.preventDefault(); sendChatMessage(chatInput.value); chatInput.value = ""; });
 [keywordInput, citySelect, typeSelect, salarySelect, experienceSelect, educationSelect, sortSelect].forEach(input => ["input", "change"].forEach(type => input.addEventListener(type, () => { syncFilters(); scheduleLiveSearch(); })));
 window.addEventListener("popstate", () => setRoute(routeFromLocation(), { focusHash: true }));
-setTheme(localStorage.getItem("shine-theme") || "plain");
+setTheme(localStorage.getItem(themeStorageKey) || defaultTheme);
 setRoute(routeFromLocation(), { focusHash: false });
 
 fetch(localDataUrl).then(response => response.json()).then(data => {

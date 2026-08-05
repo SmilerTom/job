@@ -1,8 +1,6 @@
 :root{--bg:#0d1117;--panel:#171b24;--panel-2:#11151d;--line:#2b3240;--line-soft:rgba(192,132,252,.18);--text:#eef2f8;--muted:#a7b0c0;--shine-a:#7dd3fc;--shine-b:#c084fc;--shine-c:#ff4fd8;--shine-d:#facc15;--shine:linear-gradient(115deg,var(--shine-a) 0%,var(--shine-b) 34%,var(--shine-c) 66%,var(--shine-d) 100%);--shine-soft:linear-gradient(135deg,rgba(125,211,252,.12),rgba(192,132,252,.1),rgba(255,79,216,.08),rgba(250,204,21,.1));--shine-border:rgba(192,132,252,.5);--glow:rgba(255,79,216,.18);--gold:#d4a853;--danger:#ff6b6b;--shadow:0 18px 44px rgba(0,0,0,.34)}
 body.theme-plain{--bg:#f4f7f8;--panel:#fff;--panel-2:#fff;--line:#e2ebee;--line-soft:rgba(37,99,235,.16);--text:#17212b;--muted:#6b7785;--shine-a:#38bdf8;--shine-b:#2563eb;--shine-c:#06b6d4;--shine-d:#60a5fa;--shine:linear-gradient(115deg,#38bdf8 0%,#2563eb 34%,#06b6d4 68%,#60a5fa 100%);--shine-soft:rgba(37,99,235,.14);--shine-border:rgba(37,99,235,.62);--glow:rgba(37,99,235,.26);--gold:#f59e0b;--shadow:0 14px 34px rgba(18,38,46,.08)}
-body.theme-solar{--shine-a:#fde68a;--shine-b:#f59e0b;--shine-c:#fb7185;--shine-d:#fef3c7;--shine:linear-gradient(115deg,var(--shine-a) 0%,var(--shine-b) 34%,var(--shine-c) 66%,var(--shine-d) 100%);--shine-soft:linear-gradient(135deg,rgba(253,230,138,.18),rgba(245,158,11,.13),rgba(251,113,133,.12),rgba(254,243,199,.14));--shine-border:rgba(245,158,11,.52);--glow:rgba(245,158,11,.24)}
 body.theme-ice{--shine-a:#e0f2fe;--shine-b:#38bdf8;--shine-c:#60a5fa;--shine-d:#ccfbf1;--shine:linear-gradient(115deg,var(--shine-a) 0%,var(--shine-b) 34%,var(--shine-c) 66%,var(--shine-d) 100%);--shine-soft:linear-gradient(135deg,rgba(224,242,254,.18),rgba(56,189,248,.14),rgba(96,165,250,.12),rgba(204,251,241,.14));--shine-border:rgba(56,189,248,.52);--glow:rgba(56,189,248,.22)}
-body.theme-neon{--shine-a:#22d3ee;--shine-b:#a855f7;--shine-c:#ec4899;--shine-d:#fb7185;--shine:linear-gradient(115deg,var(--shine-a) 0%,var(--shine-b) 34%,var(--shine-c) 66%,var(--shine-d) 100%);--shine-soft:linear-gradient(135deg,rgba(34,211,238,.16),rgba(168,85,247,.14),rgba(236,72,153,.13),rgba(251,113,133,.12));--shine-border:rgba(236,72,153,.52);--glow:rgba(236,72,153,.25)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -58,13 +56,13 @@ h1,h2,h3,p{margin-top:0}
 h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850;text-shadow:none}
 .hero-subtitle{margin-bottom:26px;color:#f0f0f0;font-size:24px;font-weight:760}
 .theme-picker{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px;color:#bdbdbd;font-size:13px;font-weight:800}
-.top-theme-picker{position:relative;z-index:1;flex-wrap:nowrap;gap:6px;margin:0;padding:5px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(16,17,20,.72)}
-.top-theme-picker span{padding:0 6px;color:#9ca3af;white-space:nowrap}
-.theme-option{position:relative;flex:0 0 auto;min-width:58px;height:34px;border:1px solid rgba(192,132,252,.26);border-radius:999px;background:rgba(192,132,252,.08);color:#f1d9ff;padding:0 13px;font-weight:800;line-height:1;overflow:hidden}
+.top-theme-picker{position:relative;z-index:1;flex-wrap:nowrap;gap:4px;margin:0;padding:4px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(16,17,20,.72)}
+.theme-option{position:relative;display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;border:1px solid transparent;border-radius:999px;background:transparent;color:#dbeafe;padding:0;font-weight:800;line-height:1;overflow:hidden}
 .theme-option:after{display:none}
-.theme-option:hover{border-color:transparent;background:linear-gradient(#f8fafc,#f8fafc) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;color:#111827;animation:borderFlow 2.4s linear infinite}
+.theme-option:hover{border-color:var(--shine-border);background:var(--shine-soft);color:#fff;animation:none;box-shadow:0 0 16px var(--glow)}
 .theme-option.active{background:#f8fafc;color:#111827}
 .theme-option:hover:after{display:block;animation:lightSweep 1.35s ease}
+.theme-icon{display:block;padding:0;color:inherit;font-size:18px;line-height:1}
 .search-form{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"keyword keyword keyword submit" "city type salary salary";gap:12px;align-items:end;min-width:0;margin:0 0 12px;padding:16px;background:linear-gradient(rgba(23,27,36,.92),rgba(23,27,36,.92)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;border:1px solid transparent;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;animation:borderFlow 3.2s linear infinite}
 .search-form:after{display:none}
 .search-form .field:nth-of-type(1){grid-area:keyword}
@@ -75,25 +73,25 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .field{display:flex;flex-direction:column;gap:8px;min-width:0;color:#bbbbbb;font-size:13px;font-weight:750}
 .field input,.field select{width:100%;min-width:0;height:44px;border:1px solid #323a49;border-radius:10px;background:#0f141d;color:var(--text);padding:0 12px;outline:none}
 .field input::placeholder{color:#696969}
-.field input:focus,.field select:focus{border-color:var(--shine-border);box-shadow:0 0 0 3px rgba(192,132,252,.16)}
-.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--shine-border);box-shadow:0 0 0 2px rgba(192,132,252,.08)}
+.field input:focus,.field select:focus{border-color:var(--shine-border);box-shadow:0 0 0 3px var(--line-soft)}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--shine-border);box-shadow:0 0 0 2px var(--line-soft)}
 .search-btn{min-width:0;height:44px;border-radius:10px}
 .advanced-filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
-.mini-field{display:flex;align-items:center;gap:8px;height:38px;border:1px solid rgba(192,132,252,.24);border-radius:999px;background:rgba(255,255,255,.045);padding:0 12px;color:#dbe4f0;font-size:13px;font-weight:800}
+.mini-field{display:flex;align-items:center;gap:8px;height:38px;border:1px solid var(--shine-border);border-radius:999px;background:rgba(255,255,255,.045);padding:0 12px;color:#dbe4f0;font-size:13px;font-weight:800}
 .mini-field select{height:30px;border:0;background:transparent;color:var(--text);outline:none;font-weight:800}
 .quick-filters{display:flex;flex-wrap:wrap;gap:10px;max-height:82px;overflow:hidden}
-.filter-chip{position:relative;height:36px;border:1px solid rgba(192,132,252,.26);border-radius:999px;background:rgba(255,255,255,.045);color:#dbe4f0;padding:0 14px;font-size:13px;font-weight:800;line-height:1;overflow:hidden;transition:background .2s,transform .2s,color .2s}
+.filter-chip{position:relative;height:36px;border:1px solid var(--shine-border);border-radius:999px;background:rgba(255,255,255,.045);color:#dbe4f0;padding:0 14px;font-size:13px;font-weight:800;line-height:1;overflow:hidden;transition:background .2s,transform .2s,color .2s}
 .filter-chip:hover{border-color:transparent;background:linear-gradient(#f8fafc,#f8fafc) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;color:#111827;transform:translateY(-1px);animation:borderFlow 2.4s linear infinite}
 .filter-chip.active{background:#f8fafc;color:#111827;transform:translateY(-1px)}
 .filter-chip:hover:after,.filter-chip.active:after{animation:lightSweep 1.25s ease}
 .direct-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.direct-summary span{display:grid;gap:3px;min-height:54px;border:1px solid rgba(192,132,252,.22);border-radius:12px;background:rgba(255,255,255,.045);padding:10px;color:#a7b0c0;font-size:12px;font-weight:800}
+.direct-summary span{display:grid;gap:3px;min-height:54px;border:1px solid var(--shine-border);border-radius:12px;background:rgba(255,255,255,.045);padding:10px;color:#a7b0c0;font-size:12px;font-weight:800}
 .direct-summary strong{color:#f8fafc;font-size:20px;line-height:1}
 .market-card{overflow:hidden;background:transparent;border:0;border-radius:16px;box-shadow:none}
 .market-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:0}
 .stat{position:relative;min-height:116px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:hidden;transition:border-color .2s,transform .2s}
-.stat:hover{border-color:transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;transform:translateY(-3px)}
-.stat:hover:after{animation:lightSweep 1.35s ease}
+.stat:hover{border-color:var(--line);background:var(--panel);animation:none;transform:none}
+.stat:hover:after{animation:none}
 .stat strong{display:block;margin-bottom:8px;color:#f8fafc;font-size:30px}
 .stat span{color:#b7b7b7;font-size:13px;line-height:1.5}
 .market-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;color:#7d7d7d;font-size:12px;line-height:1.5}
@@ -104,7 +102,7 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .direct-hub article:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--shine-a),var(--shine-b),var(--shine-c));background-size:220% 100%;opacity:.5;animation:railFlow 6.2s linear infinite}
 .direct-hub strong{position:relative;color:#f8fafc;font-size:18px}
 .direct-hub p{position:relative;margin:0;color:#aeb7c6;font-size:13px;line-height:1.55}
-.direct-dot{position:relative;width:10px;height:10px;border-radius:999px;background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.12)}
+.direct-dot{position:relative;width:10px;height:10px;border-radius:999px;background:var(--shine-b);box-shadow:0 0 0 6px var(--glow)}
 .home-route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .route-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:12px;min-height:170px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:inherit;text-decoration:none;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.18);transition:border-color .2s,transform .2s,box-shadow .2s}
 .route-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--shine-a),var(--shine-b),var(--shine-c));background-size:220% 100%;opacity:.5;animation:railFlow 6.2s linear infinite}
@@ -117,10 +115,10 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .route-meter i{display:block;height:100%;border-radius:inherit;background:var(--shine);background-size:240% 240%;animation:shineFlow 5s ease infinite}
 .board{display:block;max-width:1240px;margin:0 auto;padding:22px 40px 28px}
 .job-column,.companies,.talent-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 18px rgba(0,0,0,.24);padding:22px}
-.job-column:hover,.companies:hover,.talent-panel:hover{border-color:transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite}
+.job-column:hover,.talent-panel:hover{border-color:var(--line);background:var(--panel);animation:none}
 .dashboard-section{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1240px;margin:0 auto;padding:0 40px 28px}
 .workspace-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 18px rgba(0,0,0,.24);padding:22px}
-.workspace-card:hover{border-color:transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite}
+.workspace-card:hover{border-color:var(--line);background:var(--panel);animation:none}
 .dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .dashboard-card{min-height:92px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:16px}
 .dashboard-card strong{display:block;margin-bottom:6px;color:#f8fafc;font-size:26px;font-weight:900}
@@ -147,7 +145,7 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .metric-strip span{display:grid;gap:4px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.045);padding:12px;color:#a7b0c0;font-size:12px;font-weight:800}
 .metric-strip strong{color:#f8fafc;font-size:20px}
 .skill-mini{position:relative;display:grid;gap:10px}
-.skill-mini button{min-height:34px;border:1px solid rgba(192,132,252,.24);border-radius:999px;background:rgba(255,255,255,.045);color:#dbe4f0;padding:0 12px;font-size:12px;font-weight:800;text-align:left}
+.skill-mini button{min-height:34px;border:1px solid var(--shine-border);border-radius:999px;background:rgba(255,255,255,.045);color:#dbe4f0;padding:0 12px;font-size:12px;font-weight:800;text-align:left}
 .skill-mini button:hover{border-color:var(--shine-border);background:var(--shine-soft);color:#fff}
 .profile-preview{position:relative;display:grid;gap:8px}
 .profile-preview strong{color:#f8fafc;font-size:18px}
@@ -167,9 +165,9 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .job-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .job-card{position:relative;display:grid;gap:16px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);color:inherit;text-align:left;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s}
 .job-card:before{content:"";position:absolute;inset:0 auto 0 -100%;width:100%;background:linear-gradient(90deg,transparent,rgba(255,79,216,.08),rgba(125,211,252,.06),transparent);transition:left .55s}
-.job-card.active{border-color:var(--line);box-shadow:0 6px 18px rgba(0,0,0,.16);transform:none}
+.job-card.active{border-color:var(--line);box-shadow:none;transform:none}
 .job-card:not(.card-has-cells):hover:before{left:100%}
-.job-card:not(.card-has-cells):hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;box-shadow:0 10px 30px rgba(255,79,216,.08);transform:translateY(-2px)}
+.job-card:not(.card-has-cells):hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;box-shadow:0 10px 30px var(--glow);transform:translateY(-2px)}
 .job-card:not(.card-has-cells):hover:after{animation:lightSweep 1.45s ease}
 .job-card h3{position:relative;margin-bottom:10px;color:#f4f4f4;font-size:20px}
 .job-card p{position:relative;color:#cfcfcf;line-height:1.65}
@@ -178,15 +176,15 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .boss-row span:nth-child(2){display:grid;gap:3px;min-width:0}
 .boss-row strong{color:#f8fafc;font-size:14px}
 .boss-row small{color:#a7b0c0;font-size:12px}
-.boss-row em{margin-left:auto;border:1px solid rgba(34,197,94,.28);border-radius:999px;background:rgba(34,197,94,.1);color:#86efac;padding:6px 10px;font-style:normal;font-size:12px;font-weight:900;white-space:nowrap}
-.boss-avatar{display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#10b981,#38bdf8);color:#fff;font-size:14px;font-weight:900}
+.boss-row em{margin-left:auto;border:1px solid var(--shine-border);border-radius:999px;background:var(--shine-soft);color:var(--shine-b);padding:6px 10px;font-style:normal;font-size:12px;font-weight:900;white-space:nowrap}
+.boss-avatar{display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--shine-a),var(--shine-b));color:#fff;font-size:14px;font-weight:900}
 .boss-avatar.large{width:52px;height:52px;font-size:20px}
 .recommend-row{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.recommend-row span{display:inline-flex;align-items:center;min-height:26px;border-radius:999px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);color:#a7f3d0;padding:0 10px;font-size:12px;font-weight:850}
+.recommend-row span{display:inline-flex;align-items:center;min-height:26px;border-radius:999px;background:var(--shine-soft);border:1px solid var(--shine-border);color:var(--shine-b);padding:0 10px;font-size:12px;font-weight:850}
 .job-meta,.tag-row,.detail-meta{position:relative;display:flex;flex-wrap:wrap;gap:8px}
 .job-meta span,.tag,.badge{display:inline-flex;align-items:center;height:26px;border-radius:999px;padding:0 10px;font-size:12px;font-weight:780}
 .job-meta span{background:#232428;color:#c9c9c9}
-.tag{background:rgba(192,132,252,.12);color:#f0d5ff}
+.tag{background:var(--shine-soft);color:var(--shine-b)}
 .badge{background:rgba(212,168,83,.14);color:var(--gold)}
 .salary{position:relative;color:#f8fafc;font-size:20px;font-weight:850;white-space:nowrap}
 .match{position:relative;display:flex;align-items:center;gap:10px;margin-top:14px;color:#a8a8a8;font-size:13px}
@@ -219,8 +217,8 @@ h1{margin:0 0 18px;color:#f8fafc;font-size:48px;line-height:1.08;font-weight:850
 .detail-section ul{margin:0;padding-left:18px;color:#bdbdbd;line-height:1.85}
 .detail-actions{display:flex;gap:10px;margin-top:20px}
 .application-status{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.application-status span,.verified-badge{display:inline-flex;align-items:center;height:26px;border-radius:999px;background:rgba(34,197,94,.12);color:#86efac;border:1px solid rgba(34,197,94,.22);padding:0 10px;font-size:12px;font-weight:850}
-.verified-badge{margin-left:8px;height:22px;color:#2563eb;background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.26);vertical-align:middle}
+.application-status span,.verified-badge{display:inline-flex;align-items:center;height:26px;border-radius:999px;background:var(--shine-soft);color:var(--shine-b);border:1px solid var(--shine-border);padding:0 10px;font-size:12px;font-weight:850}
+.verified-badge{margin-left:8px;height:22px;color:var(--shine-b);background:var(--shine-soft);border-color:var(--shine-border);vertical-align:middle}
 .flow-row{display:flex;flex-wrap:wrap;gap:8px}
 .flow-row span{display:inline-flex;align-items:center;height:30px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid var(--line);padding:0 12px;color:#dbe4f0;font-size:12px;font-weight:800}
 .safety-note{background:rgba(250,204,21,.05);border-radius:12px;padding:16px}
@@ -236,7 +234,7 @@ body[data-route=companies] .split-section,body[data-route=career] .dashboard-sec
 .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
 .content-card,.category-card,.service-card,.playbook-card{position:relative;overflow:hidden;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .2s,transform .2s}
-.content-card:before,.category-card:before,.service-card:before,.playbook-card:before,.company-card:before,.policy-card:before,.contact-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--shine-a),var(--shine-b),var(--shine-c));background-size:220% 100%;opacity:.48;animation:railFlow 6.4s linear infinite}
+.content-card:hover:before,.category-card:hover:before,.service-card:hover:before,.playbook-card:hover:before,.company-card:hover:before,.policy-card:hover:before,.contact-card:hover:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--shine-a),var(--shine-b),var(--shine-c));background-size:220% 100%;opacity:.48;animation:railFlow 6.4s linear infinite}
 .card-framed:hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;transform:translateY(-3px)}
 .card-framed:hover:after{animation:lightSweep 1.35s ease}
 .card-has-cells:hover{border-color:var(--line);background:var(--panel-2);box-shadow:none;transform:none;animation:none}
@@ -248,7 +246,7 @@ body[data-route=companies] .split-section,body[data-route=career] .dashboard-sec
 .content-card-head span,.playbook-card strong{color:#f8fafc;font-size:18px;font-weight:900;white-space:nowrap}
 .content-card p,.service-card p,.playbook-card p{color:#b8b8b8;font-size:14px;line-height:1.65}
 .role-links{position:relative;display:flex;flex-wrap:wrap;gap:8px}
-.role-links button{min-height:32px;border:1px solid rgba(192,132,252,.24);border-radius:999px;background:rgba(255,255,255,.045);color:#dbe4f0;padding:0 10px;font-size:12px;font-weight:780;line-height:1.2}
+.role-links button{min-height:32px;border:1px solid var(--shine-border);border-radius:999px;background:rgba(255,255,255,.045);color:#dbe4f0;padding:0 10px;font-size:12px;font-weight:780;line-height:1.2}
 .role-links button:hover{border-color:var(--shine-border);background:var(--shine-soft);color:#fff}
 .service-card strong{display:inline-flex;margin-bottom:12px;color:#f8fafc;font-size:20px}
 .playbook-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -256,8 +254,8 @@ body[data-route=companies] .split-section,body[data-route=career] .dashboard-sec
 .company-card{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);color:inherit;text-align:left;font:inherit;padding:18px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s}
 .company-card:focus-visible{outline:3px solid var(--shine-border);outline-offset:3px}
 .company-card:hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;transform:translateY(-3px)}
-.company-card.card-has-cells:hover{border-color:var(--line);background:var(--panel-2);box-shadow:none;transform:none;animation:none}
-.company-card:not(.card-has-cells):hover:after{animation:lightSweep 1.35s ease}
+.company-card.card-has-cells:hover{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--shine) border-box;background-size:100% 100%,220% 220%;animation:borderFlow 2.8s linear infinite;box-shadow:0 10px 30px var(--glow);transform:translateY(-3px)}
+.company-card:hover:after{animation:lightSweep 1.35s ease}
 .company-card-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .company-card-top strong{color:#f8fafc;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.045);white-space:nowrap}
 .company-card h3{color:#f4f4f4;font-size:18px;margin:12px 0 8px}
@@ -266,7 +264,7 @@ body[data-route=companies] .split-section,body[data-route=career] .dashboard-sec
 .company-direct-row span{display:grid;gap:4px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.045);padding:10px;color:#a7b0c0;font-size:11px;font-weight:800}
 .company-direct-row strong{color:#f8fafc;font-size:16px}
 .company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag){transition:border-color .18s,background .18s,color .18s,box-shadow .18s}
-.company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):hover,.company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):active{border-color:var(--shine-border);background:var(--shine-soft);color:#fff;box-shadow:0 0 0 1px rgba(192,132,252,.18),0 0 18px rgba(125,211,252,.14)}
+.company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):hover,.company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):active{border-color:var(--shine-border);background:var(--shine-soft);color:#fff;box-shadow:0 0 0 1px var(--shine-border),0 0 18px var(--glow)}
 .mini-visual{display:grid;gap:6px;margin:14px 0}
 .mini-visual span{display:block;height:7px;border-radius:999px;background:var(--shine);background-size:220% 220%;animation:shineFlow 6s ease infinite}
 .card-link{position:relative;display:inline-flex;margin-top:14px;color:var(--shine-a);font-size:13px;font-weight:850}
@@ -299,7 +297,7 @@ body[data-route=companies] .split-section,body[data-route=career] .dashboard-sec
 .publish-steps span{display:grid;place-items:center;min-height:34px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.045);color:#dbe4f0;font-size:13px;font-weight:800}
 .publish-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
 .field textarea{min-height:90px;border:1px solid #333;border-radius:10px;background:#0e0f12;color:var(--text);padding:12px;outline:none;resize:vertical}
-.field textarea:focus{border-color:var(--shine-border);box-shadow:0 0 0 3px rgba(192,132,252,.16)}
+.field textarea:focus{border-color:var(--shine-border);box-shadow:0 0 0 3px var(--line-soft)}
 .field.wide{grid-column:1/-1}
 .publish-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #publish-feedback{color:#f3d7ff;font-size:13px;font-weight:800}
@@ -312,7 +310,7 @@ body[data-route=companies] .split-section,body[data-route=career] .dashboard-sec
 .chat-message time{color:#8b96a7;font-size:11px}
 .chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .chat-form input{height:42px;border:1px solid #333;border-radius:999px;background:#0e0f12;color:var(--text);padding:0 14px;outline:none}
-.chat-form input:focus{border-color:var(--shine-border);box-shadow:0 0 0 3px rgba(192,132,252,.16)}
+.chat-form input:focus{border-color:var(--shine-border);box-shadow:0 0 0 3px var(--line-soft)}
 .site-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;max-width:1240px;margin:0 auto;padding:28px 40px 42px;color:#a7b0c0;border-top:1px solid var(--line)}
 .site-footer strong{display:block;margin-bottom:8px;color:#f8fafc;font-size:18px}
 .site-footer p{margin:0;color:#a7b0c0;line-height:1.6}
@@ -382,7 +380,7 @@ body.theme-plain .route-icon,body.theme-plain .card-symbol{background:#eff6ff;bo
 body.theme-plain .category-title-box{background:#eff6ff;border-color:#bfdbfe;box-shadow:none}
 body.theme-plain .category-card .category-title-box h3{color:#2563eb}
 body.theme-plain .job-column,body.theme-plain .companies,body.theme-plain .talent-panel,body.theme-plain .workspace-card{background:#fff;border-color:#e4edf0;box-shadow:0 12px 32px rgba(31,48,58,.06)}
-body.theme-plain .job-column:hover,body.theme-plain .companies:hover,body.theme-plain .talent-panel:hover,body.theme-plain .workspace-card:hover{background:#fff;border-color:#60a5fa;animation:none}
+body.theme-plain .job-column:hover,body.theme-plain .talent-panel:hover,body.theme-plain .workspace-card:hover{background:#fff;border-color:#e4edf0;animation:none}
 body.theme-plain .section-head h2,body.theme-plain .detail-top h2{color:#17212b}
 body.theme-plain .detail-page-card{background:#fff;border-color:#e4edf0;box-shadow:0 12px 32px rgba(31,48,58,.06)}
 body.theme-plain .dashboard-card{background:#f8fbff;border-color:#dbeafe}
@@ -416,9 +414,10 @@ body.theme-plain .category-card .category-title-box h3{margin:0;color:#2563eb}
 body.theme-plain .job-card p,body.theme-plain .job-detail-body p,body.theme-plain .company-card p,body.theme-plain .content-card p,body.theme-plain .service-card p,body.theme-plain .playbook-card p,body.theme-plain .policy-card p{color:#64727f}
 body.theme-plain .boss-row strong,body.theme-plain .boss-contact-top strong,body.theme-plain .boss-contact-grid strong,body.theme-plain .company-direct-row strong{color:#17212b}
 body.theme-plain .boss-row small,body.theme-plain .boss-contact-top span,body.theme-plain .boss-contact-grid span,body.theme-plain .company-direct-row span{color:#64727f}
-body.theme-plain .boss-row em{background:#ecfdf5;border-color:#bbf7d0;color:#047857}
+body.theme-plain .direct-dot{background:var(--shine-b);box-shadow:0 0 0 6px var(--shine-soft)}
+body.theme-plain .boss-row em{background:var(--shine-soft);border-color:var(--shine-border);color:var(--shine-b)}
 body.theme-plain .boss-contact-card,body.theme-plain .boss-contact-grid span,body.theme-plain .company-direct-row span{background:#f8fbff;border-color:#dbeafe}
-body.theme-plain .recommend-row span{background:#ecfdf5;border-color:#bbf7d0;color:#047857}
+body.theme-plain .recommend-row span{background:var(--shine-soft);border-color:var(--shine-border);color:var(--shine-b)}
 body.theme-plain .job-meta span{background:#f2f6f7;color:#60717c}
 body.theme-plain .tag{background:#eff6ff;color:#2563eb}
 body.theme-plain .badge{background:#fff7e6;color:#c87900}
@@ -438,7 +437,8 @@ body.theme-plain .similar-list button:hover{background:#eff6ff;border-color:#60a
 body.theme-plain .similar-list strong{color:#3b82f6}
 body.theme-plain .content-card,body.theme-plain .category-card,body.theme-plain .service-card,body.theme-plain .playbook-card,body.theme-plain .company-card,body.theme-plain .policy-card{background:#fff;border-color:#e3ecef;box-shadow:0 6px 18px rgba(31,48,58,.04)}
 body.theme-plain .card-framed:hover,body.theme-plain .policy-card:hover{background:#fff;border-color:#60a5fa;animation:none;box-shadow:0 12px 26px rgba(96,165,250,.12)}
-body.theme-plain .card-has-cells:hover,body.theme-plain .company-card.card-has-cells:hover{background:#fff;border-color:#e3ecef;animation:none;box-shadow:0 6px 18px rgba(31,48,58,.04);transform:none}
+body.theme-plain .card-has-cells:hover{background:#fff;border-color:#e3ecef;animation:none;box-shadow:0 6px 18px rgba(31,48,58,.04);transform:none}
+body.theme-plain .company-card.card-has-cells:hover{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 2.1s linear infinite;box-shadow:0 0 0 1px rgba(37,99,235,.14),0 12px 28px rgba(96,165,250,.16),0 0 26px rgba(37,99,235,.2);transform:translateY(-3px)}
 body.theme-plain .policy-card ul{color:#65727e}
 body.theme-plain .content-card-head span,body.theme-plain .service-card strong,body.theme-plain .playbook-card strong{color:#3b82f6;animation:none}
 body.theme-plain .company-card-top strong{background:#f8fbff;border-color:#dbeafe;color:#2563eb}
@@ -484,15 +484,159 @@ body.theme-plain .search-form{border:2px solid transparent;background:linear-gra
 body.theme-plain .brand-mark:after,body.theme-plain .primary-btn:after,body.theme-plain .ghost-btn:after,body.theme-plain .filter-chip:after,body.theme-plain .theme-option:after,body.theme-plain .stat:after,body.theme-plain .job-card:after,body.theme-plain .company-card:after,body.theme-plain .content-card:after,body.theme-plain .category-card:after,body.theme-plain .service-card:after,body.theme-plain .playbook-card:after,body.theme-plain .policy-card:after,body.theme-plain .modal-close:after{background:linear-gradient(90deg,transparent,rgba(37,99,235,.52),rgba(34,211,238,.34),transparent);width:46%}
 body.theme-plain .primary-btn:hover{border:2px solid transparent;background:linear-gradient(#2563eb,#2563eb) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 1.9s linear infinite;color:#fff;box-shadow:0 0 0 1px rgba(37,99,235,.3),0 10px 24px rgba(37,99,235,.24),0 0 24px rgba(37,99,235,.22)}
 body.theme-plain .ghost-btn:hover,body.theme-plain .theme-option:hover,body.theme-plain .filter-chip:hover,body.theme-plain .filter-chip.active,body.theme-plain .role-links button:hover,body.theme-plain .similar-list button:hover{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 1.9s linear infinite;color:#2563eb;box-shadow:0 0 18px rgba(37,99,235,.16)}
-body.theme-plain .job-column:hover,body.theme-plain .companies:hover,body.theme-plain .talent-panel:hover,body.theme-plain .workspace-card:hover,body.theme-plain .stat:hover{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 2.1s linear infinite;box-shadow:0 14px 34px rgba(31,48,58,.07),0 0 24px rgba(37,99,235,.18)}
+body.theme-plain .job-column:hover,body.theme-plain .talent-panel:hover,body.theme-plain .workspace-card:hover,body.theme-plain .stat:hover{border-color:#e4edf0;background:#fff;animation:none;box-shadow:0 10px 26px rgba(31,48,58,.06)}
 body.theme-plain .job-card:not(.card-has-cells):hover,body.theme-plain .card-framed:hover,body.theme-plain .policy-card:hover{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--shine) border-box;background-size:100% 100%,300% 300%;animation:borderFlow 2.1s linear infinite;box-shadow:0 0 0 1px rgba(37,99,235,.14),0 12px 28px rgba(96,165,250,.16),0 0 26px rgba(37,99,235,.2)}
 body.theme-plain .job-card:not(.card-has-cells):before{display:block;background:linear-gradient(90deg,transparent,rgba(37,99,235,.16),rgba(34,211,238,.16),transparent)}
-body.theme-plain .primary-btn:hover:after,body.theme-plain .ghost-btn:hover:after,body.theme-plain .filter-chip:hover:after,body.theme-plain .filter-chip.active:after,body.theme-plain .theme-option:hover:after,body.theme-plain .stat:hover:after,body.theme-plain .job-card:not(.card-has-cells):hover:after,body.theme-plain .card-framed:hover:after,body.theme-plain .policy-card:hover:after,body.theme-plain .modal-close:hover:after{display:block;animation:lightSweep 1.35s ease}
+body.theme-plain .primary-btn:hover:after,body.theme-plain .ghost-btn:hover:after,body.theme-plain .filter-chip:hover:after,body.theme-plain .filter-chip.active:after,body.theme-plain .theme-option:hover:after,body.theme-plain .job-card:not(.card-has-cells):hover:after,body.theme-plain .card-framed:hover:after,body.theme-plain .policy-card:hover:after,body.theme-plain .modal-close:hover:after{display:block;animation:lightSweep 1.35s ease}
+.stat,.route-card,.dashboard-card,.detail-page-card,.boss-contact-card,.match-card,.direct-hub article,.company-kpi-grid article,.job-card,.company-card,.content-card,.category-card,.service-card,.playbook-card,.policy-card,.contact-card,.candidate-list article,.company-job-list button,.similar-list button,.side-list button,.metric-strip span,.direct-summary span{position:relative;overflow:hidden;transition:border-color .4s cubic-bezier(.4,0,.2,1),transform .4s cubic-bezier(.4,0,.2,1),box-shadow .4s cubic-bezier(.4,0,.2,1),background .4s cubic-bezier(.4,0,.2,1);--hover-lift:-8px;--hover-scale:1.02}
+.candidate-list article,.company-job-list button,.similar-list button,.side-list button,.metric-strip span,.direct-summary span,.company-kpi-grid article{--hover-lift:-4px;--hover-scale:1.01}
+.stat:before,.route-card:before,.dashboard-card:before,.detail-page-card:before,.boss-contact-card:before,.match-card:before,.direct-hub article:before,.company-kpi-grid article:before,.job-card:before,.company-card:before,.content-card:before,.category-card:before,.service-card:before,.playbook-card:before,.policy-card:before,.contact-card:before,.candidate-list article:before,.company-job-list button:before,.similar-list button:before,.side-list button:before,.metric-strip span:before,.direct-summary span:before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--shine-border) 22%,transparent),transparent);transition:left .6s ease;pointer-events:none}
+.stat:hover:before,.route-card:hover:before,.dashboard-card:hover:before,.detail-page-card:hover:before,.boss-contact-card:hover:before,.match-card:hover:before,.direct-hub article:hover:before,.company-kpi-grid article:hover:before,.job-card:hover:before,.company-card:hover:before,.content-card:hover:before,.category-card:hover:before,.service-card:hover:before,.playbook-card:hover:before,.policy-card:hover:before,.contact-card:hover:before,.candidate-list article:hover:before,.company-job-list button:hover:before,.similar-list button:hover:before,.side-list button:hover:before,.metric-strip span:hover:before,.direct-summary span:hover:before{left:100%}
+.stat:hover,.route-card:hover,.dashboard-card:hover,.detail-page-card:hover,.boss-contact-card:hover,.match-card:hover,.direct-hub article:hover,.company-kpi-grid article:hover,.job-card:hover,.job-card:not(.card-has-cells):hover,.company-card:hover,.company-card.card-has-cells:hover,.content-card:hover,.category-card:hover,.service-card:hover,.playbook-card:hover,.policy-card:hover,.contact-card:hover,.candidate-list article:hover,.company-job-list button:hover,.similar-list button:hover,.side-list button:hover,.metric-strip span:hover,.direct-summary span:hover{border:1px solid var(--shine-border);background:var(--panel);transform:translateY(var(--hover-lift,-8px)) scale(var(--hover-scale,1.02));box-shadow:0 0 0 1px var(--shine-border),0 14px 34px var(--glow);animation:none}
+.stat:hover:after,.route-card:hover:after,.dashboard-card:hover:after,.detail-page-card:hover:after,.boss-contact-card:hover:after,.match-card:hover:after,.direct-hub article:hover:after,.company-kpi-grid article:hover:after,.job-card:hover:after,.job-card:not(.card-has-cells):hover:after,.company-card:hover:after,.company-card.card-has-cells:hover:after,.content-card:hover:after,.category-card:hover:after,.service-card:hover:after,.playbook-card:hover:after,.policy-card:hover:after,.contact-card:hover:after,.candidate-list article:hover:after,.company-job-list button:hover:after,.similar-list button:hover:after,.side-list button:hover:after,.metric-strip span:hover:after,.direct-summary span:hover:after{animation:none}
+body.theme-plain .stat:hover,body.theme-plain .route-card:hover,body.theme-plain .dashboard-card:hover,body.theme-plain .detail-page-card:hover,body.theme-plain .boss-contact-card:hover,body.theme-plain .match-card:hover,body.theme-plain .direct-hub article:hover,body.theme-plain .company-kpi-grid article:hover,body.theme-plain .job-card:hover,body.theme-plain .job-card:not(.card-has-cells):hover,body.theme-plain .company-card:hover,body.theme-plain .company-card.card-has-cells:hover,body.theme-plain .content-card:hover,body.theme-plain .category-card:hover,body.theme-plain .service-card:hover,body.theme-plain .playbook-card:hover,body.theme-plain .policy-card:hover,body.theme-plain .contact-card:hover,body.theme-plain .candidate-list article:hover,body.theme-plain .company-job-list button:hover,body.theme-plain .similar-list button:hover,body.theme-plain .side-list button:hover,body.theme-plain .metric-strip span:hover,body.theme-plain .direct-summary span:hover{border:1px solid var(--shine-border);background:var(--panel);transform:translateY(var(--hover-lift,-8px)) scale(var(--hover-scale,1.02));box-shadow:0 0 0 1px var(--shine-border),0 14px 34px var(--glow);animation:none}
+body.theme-plain .job-card:before,body.theme-plain .job-card:not(.card-has-cells):before{display:block;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--shine-border) 22%,transparent),transparent)}
+body.theme-plain .stat:hover strong,body.theme-plain .route-card:hover h3,body.theme-plain .route-card:hover strong,body.theme-plain .dashboard-card:hover h3,body.theme-plain .dashboard-card:hover strong,body.theme-plain .detail-page-card:hover h2,body.theme-plain .boss-contact-card:hover strong,body.theme-plain .match-card:hover strong,body.theme-plain .direct-hub article:hover strong,body.theme-plain .company-kpi-grid article:hover strong,body.theme-plain .job-card:hover h3,body.theme-plain .job-card:hover .salary,body.theme-plain .company-card:hover h3,body.theme-plain .company-card:hover .card-link,body.theme-plain .content-card:hover h3,body.theme-plain .category-card:hover h3,body.theme-plain .service-card:hover h3,body.theme-plain .service-card:hover strong,body.theme-plain .playbook-card:hover h3,body.theme-plain .playbook-card:hover strong,body.theme-plain .policy-card:hover h3,body.theme-plain .contact-card:hover strong,body.theme-plain .candidate-list article:hover strong,body.theme-plain .company-job-list button:hover strong,body.theme-plain .similar-list button:hover strong,body.theme-plain .side-list button:hover strong,body.theme-plain .metric-strip span:hover strong,body.theme-plain .direct-summary span:hover strong{color:var(--shine-b)}
+.stat:hover strong,.route-card:hover h3,.route-card:hover strong,.dashboard-card:hover h3,.dashboard-card:hover strong,.detail-page-card:hover h2,.boss-contact-card:hover strong,.match-card:hover strong,.direct-hub article:hover strong,.company-kpi-grid article:hover strong,.job-card:hover h3,.job-card:hover .salary,.company-card:hover h3,.company-card:hover .card-link,.content-card:hover h3,.category-card:hover h3,.service-card:hover h3,.service-card:hover strong,.playbook-card:hover h3,.playbook-card:hover strong,.policy-card:hover h3,.contact-card:hover strong,.candidate-list article:hover strong,.company-job-list button:hover strong,.similar-list button:hover strong,.side-list button:hover strong,.metric-strip span:hover strong,.direct-summary span:hover strong{color:var(--shine-b)}
+body.theme-plain .stat:hover:after,body.theme-plain .route-card:hover:after,body.theme-plain .dashboard-card:hover:after,body.theme-plain .detail-page-card:hover:after,body.theme-plain .boss-contact-card:hover:after,body.theme-plain .match-card:hover:after,body.theme-plain .direct-hub article:hover:after,body.theme-plain .company-kpi-grid article:hover:after,body.theme-plain .job-card:hover:after,body.theme-plain .job-card:not(.card-has-cells):hover:after,body.theme-plain .company-card:hover:after,body.theme-plain .company-card.card-has-cells:hover:after,body.theme-plain .content-card:hover:after,body.theme-plain .category-card:hover:after,body.theme-plain .service-card:hover:after,body.theme-plain .playbook-card:hover:after,body.theme-plain .policy-card:hover:after,body.theme-plain .contact-card:hover:after,body.theme-plain .candidate-list article:hover:after,body.theme-plain .company-job-list button:hover:after,body.theme-plain .similar-list button:hover:after,body.theme-plain .side-list button:hover:after,body.theme-plain .metric-strip span:hover:after,body.theme-plain .direct-summary span:hover:after{display:none;animation:none}
+body.theme-plain .theme-option:hover,body.theme-plain .ghost-btn:hover,body.theme-plain .filter-chip:hover,body.theme-plain .filter-chip.active,body.theme-plain .role-links button:hover,body.theme-plain .similar-list button:hover,body.theme-plain .side-list button:hover,body.theme-plain .skill-mini button:hover,body.theme-plain .side-actions a:hover,body.theme-plain .side-actions button:hover,body.theme-plain .company-job-list button:hover,body.theme-plain .modal-close:hover{border-color:var(--shine-border);background:var(--shine-soft);color:var(--shine-b);animation:none;box-shadow:0 0 18px var(--glow)}
+body.theme-plain .primary-btn:hover{background:var(--shine-b);border-color:var(--shine-b);color:#fff;animation:none;filter:none;box-shadow:0 10px 24px var(--glow)}
+body.theme-plain .company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):hover,body.theme-plain .company-card.card-has-cells :is(.company-name-logo,.company-card-top strong,.company-direct-row span,.job-meta span,.tag-row .tag):active{background:var(--shine-soft);border-color:var(--shine-border);color:var(--shine-b);box-shadow:0 0 0 1px var(--shine-border),0 8px 18px var(--glow)}
+body.theme-plain .company-card.card-has-cells .company-direct-row span:hover strong,body.theme-plain .company-card.card-has-cells .company-direct-row span:active strong{color:var(--shine-b)}
+@media (max-width:768px){.stat:hover,.route-card:hover,.dashboard-card:hover,.detail-page-card:hover,.boss-contact-card:hover,.match-card:hover,.direct-hub article:hover,.company-kpi-grid article:hover,.job-card:hover,.job-card:not(.card-has-cells):hover,.company-card:hover,.company-card.card-has-cells:hover,.content-card:hover,.category-card:hover,.service-card:hover,.playbook-card:hover,.policy-card:hover,.contact-card:hover,.candidate-list article:hover,.company-job-list button:hover,.similar-list button:hover,.side-list button:hover,.metric-strip span:hover,.direct-summary span:hover{transform:translateY(-4px) scale(1.01)}}
 @media (max-width:1180px){.workspace{grid-template-columns:1fr;gap:34px}.split-section,.dashboard-section,.detail-hero-grid{grid-template-columns:1fr}.boss-contact-card{position:relative;top:auto}.company-grid{grid-template-columns:repeat(2,1fr)}.side-rail{display:none}}
 @media (max-width:1180px){.home-route-grid,.direct-hub,.content-grid,.category-grid,.service-grid,.playbook-grid,.contact-grid,.policy-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:1180px){.nav-links{gap:4px}.nav-links a{padding:8px 10px}.top-theme-picker span{display:none}.theme-option{padding:0 10px}}
+@media (max-width:1180px){.nav-links{gap:4px}.nav-links a{padding:8px 10px}.theme-option{width:34px;height:34px;padding:0}}
 @media (max-width:1040px){.topbar{height:auto;min-height:70px;flex-wrap:wrap;gap:8px;padding:10px 16px}.top-theme-picker{order:3;width:100%;justify-content:flex-start;overflow:auto}.nav-links{display:none}main{padding-top:112px}.workspace:before{top:112px}}
-@media (max-width:760px){.brand{font-size:18px}.nav-actions{gap:8px}.nav-actions .ghost-btn,.nav-actions .primary-btn{display:inline-flex;align-items:center;width:auto;height:34px;padding:0 12px;font-size:13px}.workspace,.home-section,.board,.split-section,.content-section,.dashboard-section,.detail-page,.site-footer,.contact-section,.policy-section{padding-left:16px;padding-right:16px}.workspace{min-height:0;padding-top:48px;padding-bottom:40px;text-align:center}.workspace:before{height:498px;background:linear-gradient(180deg,rgba(125,211,252,.08),rgba(255,79,216,.06),transparent)}.eyebrow{margin-left:auto;margin-right:auto}h1{font-size:38px}.hero-subtitle{font-size:20px}.search-form{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"keyword keyword submit" "city type salary";text-align:left;border-radius:14px}.advanced-filters{justify-content:flex-start}.home-route-grid,.direct-hub,.direct-summary,.market-grid,.company-grid,.content-grid,.content-grid.two,.category-grid,.service-grid,.playbook-grid,.dashboard-grid,.pipeline-row,.contact-grid,.policy-grid,.job-list,.company-kpi-grid,.company-direct-row{grid-template-columns:1fr}.job-column,.companies,.talent-panel,.workspace-card,.detail-page-card{padding:18px}.section-head h2{font-size:26px}.job-card{grid-template-columns:1fr}.job-card-head{display:grid}.boss-row{align-items:flex-start}.boss-row em{margin-left:0}.salary{white-space:normal}.detail-actions,.detail-toolbar,.toolbar-actions{flex-direction:column}.primary-btn{width:100%}.topbar .primary-btn{width:auto}.compact{display:inline-flex;width:auto}.publish-steps{grid-template-columns:repeat(2,1fr)}.publish-form,.chat-form{grid-template-columns:1fr}.publish-actions{flex-direction:column;align-items:stretch}.chat-message{max-width:100%}.site-footer{display:grid}.site-footer nav{justify-content:flex-start}.modal{padding:14px}.modal-card{padding:20px}}
-@media (max-width:420px){.topbar{padding-left:12px;padding-right:12px}.brand{gap:8px}.brand-mark{width:46px}.nav-actions{gap:6px}.nav-actions .ghost-btn,.nav-actions .primary-btn{padding:0 10px;font-size:12px}.theme-option{padding:0 9px}}
+@media (max-width:760px){.brand{font-size:18px}.nav-actions{gap:8px}.nav-actions .ghost-btn,.nav-actions .primary-btn{display:inline-flex;align-items:center;width:auto;height:34px;padding:0 12px;font-size:13px}.workspace,.home-section,.board,.split-section,.content-section,.dashboard-section,.detail-page,.site-footer,.contact-section,.policy-section{padding-left:16px;padding-right:16px}.workspace{min-height:0;padding-top:48px;padding-bottom:40px;text-align:center}.workspace:before{height:498px;background:linear-gradient(180deg,color-mix(in srgb,var(--shine-b) 12%,transparent),transparent)}.eyebrow{margin-left:auto;margin-right:auto}h1{font-size:38px}.hero-subtitle{font-size:20px}.search-form{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"keyword keyword submit" "city type salary";text-align:left;border-radius:14px}.advanced-filters{justify-content:flex-start}.home-route-grid,.direct-hub,.direct-summary,.market-grid,.company-grid,.content-grid,.content-grid.two,.category-grid,.service-grid,.playbook-grid,.dashboard-grid,.pipeline-row,.contact-grid,.policy-grid,.job-list,.company-kpi-grid,.company-direct-row{grid-template-columns:1fr}.job-column,.companies,.talent-panel,.workspace-card,.detail-page-card{padding:18px}.section-head h2{font-size:26px}.job-card{grid-template-columns:1fr}.job-card-head{display:grid}.boss-row{align-items:flex-start}.boss-row em{margin-left:0}.salary{white-space:normal}.detail-actions,.detail-toolbar,.toolbar-actions{flex-direction:column}.primary-btn{width:100%}.topbar .primary-btn{width:auto}.compact{display:inline-flex;width:auto}.publish-steps{grid-template-columns:repeat(2,1fr)}.publish-form,.chat-form{grid-template-columns:1fr}.publish-actions{flex-direction:column;align-items:stretch}.chat-message{max-width:100%}.site-footer{display:grid}.site-footer nav{justify-content:flex-start}.modal{padding:14px}.modal-card{padding:20px}}
+@media (max-width:420px){.topbar{padding-left:12px;padding-right:12px}.brand{gap:8px}.brand-mark{width:46px}.nav-actions{gap:6px}.nav-actions .ghost-btn,.nav-actions .primary-btn{padding:0 10px;font-size:12px}.theme-option{width:32px;height:32px;padding:0}}
 @media (min-width:480px) and (max-width:760px){.workspace{padding-top:34px}.advanced-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mini-field{justify-content:space-between;min-width:0}.mini-field select{min-width:0;max-width:100%}.home-route-grid,.direct-summary,.market-grid,.dashboard-grid,.content-grid,.content-grid.two,.category-grid,.service-grid,.playbook-grid,.company-grid,.policy-grid,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:340px){.search-form{grid-template-columns:1fr;grid-template-areas:"keyword" "city" "type" "salary" "submit"}.quick-filters{max-height:82px}}
+body.theme-ice{background:#0d1117;color:#eef2f8}
+body.theme-ice .app-shell{background:linear-gradient(180deg,#0d1117 0,#111827 340px,#0d1117 100%)}
+.topbar{height:64px;padding:0 32px;border-bottom:1px solid color-mix(in srgb,var(--shine-border) 46%,transparent);box-shadow:0 10px 26px rgba(0,0,0,.16)}
+.topbar:after{height:2px;opacity:.72}
+.brand{font-size:20px}
+.brand-mark{width:52px;height:30px;border-radius:8px;font-size:14px;box-shadow:none}
+.nav-links a{height:34px;display:inline-flex;align-items:center;border-radius:7px;font-size:14px;padding:0 12px}
+.nav-links a:hover,.nav-links a.active{background:var(--shine-soft);color:var(--shine-b);box-shadow:none}
+.nav-actions{gap:10px}
+.primary-btn,.ghost-btn{height:36px;border-radius:8px;padding:0 16px;font-size:14px}
+.primary-btn{background:var(--shine-b);color:#fff;border-color:var(--shine-b);box-shadow:none}
+.primary-btn:hover{background:var(--shine-b);border-color:var(--shine-b);filter:none;box-shadow:0 10px 22px var(--glow)}
+.ghost-btn{background:transparent;color:var(--shine-b);border-color:var(--shine-border);box-shadow:none}
+.ghost-btn:hover{background:var(--shine-soft);border-color:var(--shine-border);box-shadow:none;animation:none}
+main{padding-top:64px}
+.workspace{max-width:1180px;min-height:0;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start;padding:38px 32px 20px}
+.workspace:before{top:64px;height:310px;background:linear-gradient(180deg,color-mix(in srgb,var(--shine-b) 12%,transparent),transparent)}
+body[data-route=jobs] .workspace{max-width:1180px;padding-top:30px;padding-bottom:18px}
+h1{font-size:38px;line-height:1.16;margin-bottom:10px}
+.hero-subtitle{font-size:17px;line-height:1.55;font-weight:600;color:var(--muted);margin-bottom:18px}
+.eyebrow{height:28px;margin-bottom:12px;border-radius:999px;background:var(--shine-soft);color:var(--shine-b);font-size:12px;padding:0 12px;box-shadow:inset 0 0 0 1px var(--shine-border)}
+.search-form{grid-template-columns:minmax(220px,1.5fr) repeat(3,minmax(120px,1fr)) auto;grid-template-areas:"keyword city type salary submit";gap:0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 16px 34px rgba(0,0,0,.16);animation:none}
+.field{gap:4px;font-size:12px}
+.field span{padding-left:10px;color:var(--muted)}
+.field input,.field select{height:44px;border:0;border-radius:8px;background:transparent;color:var(--text)}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:none;background:rgba(255,255,255,.045)}
+.field input:hover,.field select:hover,.field textarea:hover{box-shadow:none}
+.search-btn{height:44px;border-radius:8px;margin-left:8px}
+.advanced-filters{margin:12px 0 12px;gap:8px}
+.mini-field{height:34px;border-color:var(--line);background:var(--panel);font-size:12px;color:var(--muted)}
+.filter-chip{height:32px;border-color:var(--line);border-radius:8px;background:var(--panel);font-size:12px;color:var(--muted)}
+.filter-chip:hover,.filter-chip.active{border-color:var(--shine-border);background:var(--shine-soft);color:var(--shine-b);transform:none;animation:none;box-shadow:none}
+.direct-summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.direct-summary span{min-height:50px;border-color:var(--line);border-radius:10px;background:var(--panel);padding:10px}
+.direct-summary strong{font-size:18px;color:var(--shine-b)}
+.market-grid{grid-template-columns:1fr;gap:10px}
+.stat{min-height:auto;border-radius:10px;padding:14px;background:var(--panel);box-shadow:none}
+.stat strong{font-size:22px;color:var(--shine-b)}
+.stat span{font-size:12px;color:var(--muted)}
+.market-sources{margin-top:10px}
+.home-section,.board,.split-section,.content-section,.dashboard-section,.detail-page,.contact-section,.policy-section,.site-footer{max-width:1180px;padding-left:32px;padding-right:32px}
+.home-section{padding-top:8px}
+.section-head{margin-bottom:14px}
+.section-head h2{font-size:24px;line-height:1.25}
+.direct-hub{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.direct-hub article,.route-card,.workspace-card,.dashboard-card,.side-block,.job-card,.company-card,.content-card,.category-card,.service-card,.playbook-card,.policy-card,.contact-card,.detail-page-card,.boss-contact-card,.match-card,.company-kpi-grid article,.company-job-list button,.similar-list button,.side-list button,.metric-strip span,.direct-summary span{border-radius:10px;box-shadow:none}
+.direct-hub article,.route-card,.workspace-card,.dashboard-card,.side-block,.job-card,.company-card,.content-card,.category-card,.service-card,.playbook-card,.policy-card,.contact-card,.detail-page-card,.boss-contact-card,.match-card{border-color:var(--line);background:var(--panel)}
+.route-card{min-height:132px;grid-template-columns:40px minmax(0,1fr) auto;padding:16px}
+.route-card:before,.direct-hub article:before,.detail-page-card:before,.side-block:before{display:none}
+.route-card:hover,.direct-hub article:hover,.dashboard-card:hover,.side-block:hover,.content-card:hover,.category-card:hover,.service-card:hover,.playbook-card:hover,.policy-card:hover,.contact-card:hover,.company-kpi-grid article:hover,.company-job-list button:hover,.similar-list button:hover,.side-list button:hover,.metric-strip span:hover,.direct-summary span:hover{border-color:var(--shine-border);background:var(--panel);transform:translateY(-2px);box-shadow:0 10px 22px var(--glow);animation:none}
+.route-card h3{font-size:17px}
+.route-icon,.card-symbol,.company-logo{border-radius:8px;background:var(--shine-soft);border-color:var(--shine-border);color:var(--shine-b);box-shadow:none}
+.job-column,.companies,.talent-panel{border:0;background:transparent;box-shadow:none;padding:0}
+.job-column:hover,.companies:hover,.talent-panel:hover{border:0;background:transparent;box-shadow:none}
+.job-list{grid-template-columns:1fr;gap:10px}
+.job-card{gap:10px;padding:16px 18px;border-left:3px solid transparent;transition:border-color .18s,box-shadow .18s,transform .18s,background .18s}
+.job-card.active{border-color:var(--line);border-left-color:transparent;background:var(--panel);box-shadow:none}
+.job-card:hover,.job-card:not(.card-has-cells):hover{border-color:var(--shine-border);border-left-color:var(--shine-b);background:var(--panel);box-shadow:0 12px 28px var(--glow);transform:translateY(-2px);animation:none}
+.job-card:hover:before{left:100%}
+.job-card:after,.company-card:after,.route-card:after,.content-card:after,.category-card:after,.service-card:after,.playbook-card:after,.policy-card:after,.contact-card:after{display:none}
+.job-card h3{font-size:18px;margin-bottom:6px}
+.salary{font-size:18px;color:#ff8a3d}
+.job-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.boss-row{margin-bottom:8px}
+.boss-row em{height:26px;border-radius:6px;padding:0 9px}
+.job-meta span,.tag,.badge,.recommend-row span,.application-status span,.verified-badge{height:24px;border-radius:6px;font-size:12px}
+.job-meta span{background:rgba(255,255,255,.06);color:var(--muted)}
+.tag{background:var(--shine-soft);color:var(--shine-b)}
+.recommend-row{margin-bottom:8px}
+.match{margin-top:10px}
+.detail-page{max-width:1180px;padding-top:28px}
+.detail-page-card{padding:22px;background:transparent;border:0}
+.detail-toolbar{margin-bottom:14px}
+.detail-hero-grid{grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+.detail-top{align-items:flex-start;margin-bottom:12px}
+.detail-top h2{font-size:28px;line-height:1.2;margin-bottom:10px}
+.job-detail-body p{font-size:14px;color:var(--muted)}
+.boss-contact-card{top:86px;padding:18px}
+.boss-contact-card .primary-btn{width:100%}
+.match-card{margin-top:16px}
+.detail-section{margin-top:16px;padding-top:16px}
+.detail-section h3{font-size:17px}
+.split-section{gap:18px}
+.company-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.company-card{padding:16px}
+.company-card.card-has-cells:hover{border-color:var(--shine-border);background:var(--panel);box-shadow:0 12px 28px var(--glow);transform:translateY(-2px);animation:none}
+.content-grid,.service-grid,.playbook-grid,.policy-grid{gap:12px}
+body.theme-plain .app-shell{background:linear-gradient(180deg,#f1f7fb 0,#f7f9fb 340px,#fff 100%)}
+body.theme-plain .topbar{background:rgba(255,255,255,.96)}
+body.theme-plain .route-card:hover,body.theme-plain .direct-hub article:hover,body.theme-plain .dashboard-card:hover,body.theme-plain .side-block:hover,body.theme-plain .content-card:hover,body.theme-plain .category-card:hover,body.theme-plain .service-card:hover,body.theme-plain .playbook-card:hover,body.theme-plain .policy-card:hover,body.theme-plain .contact-card:hover,body.theme-plain .company-kpi-grid article:hover,body.theme-plain .company-job-list button:hover,body.theme-plain .similar-list button:hover,body.theme-plain .side-list button:hover,body.theme-plain .metric-strip span:hover,body.theme-plain .direct-summary span:hover{border-color:var(--shine-border);background:var(--panel);transform:translateY(-2px);box-shadow:0 10px 22px var(--glow);animation:none}
+body.theme-plain .job-card:hover,body.theme-plain .job-card:not(.card-has-cells):hover,body.theme-plain .company-card:hover,body.theme-plain .company-card.card-has-cells:hover{border-color:var(--shine-border);background:var(--panel);box-shadow:0 12px 28px var(--glow);transform:translateY(-2px);animation:none}
+body.theme-plain .job-card:hover{border-left-color:var(--shine-b)}
+body.theme-plain .search-form{border:1px solid var(--line);background:var(--panel);box-shadow:0 16px 34px rgba(31,48,58,.08);animation:none}
+body.theme-plain .salary{color:#ff7a1a}
+@media (max-width:1180px){.workspace{grid-template-columns:1fr}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-hero-grid{grid-template-columns:1fr}.boss-contact-card{position:relative;top:auto}.company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.topbar{min-height:64px;padding:10px 16px}.top-theme-picker{order:2;width:auto}.nav-actions{order:3;width:100%;justify-content:flex-start}main{padding-top:112px}.workspace,.home-section,.board,.split-section,.content-section,.dashboard-section,.detail-page,.site-footer,.contact-section,.policy-section{padding-left:16px;padding-right:16px}.workspace{padding-top:28px;text-align:left}.workspace:before{top:112px;background:linear-gradient(180deg,color-mix(in srgb,var(--shine-b) 12%,transparent),transparent)}.search-form{grid-template-columns:1fr;grid-template-areas:"keyword" "city" "type" "salary" "submit";gap:6px;padding:10px}.search-btn{margin-left:0}.direct-summary,.direct-hub,.home-route-grid,.market-grid,.company-grid,.content-grid,.content-grid.two,.category-grid,.service-grid,.playbook-grid,.dashboard-grid,.pipeline-row,.contact-grid,.policy-grid,.company-kpi-grid,.company-direct-row{grid-template-columns:1fr}.detail-top h2{font-size:24px}.section-head{display:grid}.section-head h2{font-size:22px}.primary-btn{width:auto}.boss-contact-card .primary-btn{width:100%}}
+@keyframes cellFlash{0%{opacity:0;transform:translateX(-140%) skewX(-18deg)}18%{opacity:.9}100%{opacity:0;transform:translateX(260%) skewX(-18deg)}}
+:is(.stat,.route-card,.dashboard-card,.direct-hub article,.direct-summary>span,.pipeline-row>span,.metric-strip>span,.boss-contact-grid>span,.company-kpi-grid>article,.side-list>button,.candidate-list>article,.company-job-list>button,.similar-list>button,.card-framed,.policy-card,.contact-card,.job-card.card-has-cells .job-card-head,.job-card.card-has-cells .boss-row,.job-card.card-has-cells .job-meta>span,.job-card.card-has-cells .recommend-row>span,.job-card.card-has-cells .tag-row>span,.job-card.card-has-cells .match,.company-card.card-has-cells .company-name-logo,.company-card.card-has-cells .company-card-top>strong,.company-card.card-has-cells .company-direct-row>span,.company-card.card-has-cells .job-meta>span,.company-card.card-has-cells .tag-row>.tag,.category-card.card-has-cells .category-title-box,.category-card.card-has-cells .role-links>button,.content-card.card-has-cells .card-symbol,.content-card.card-has-cells .content-card-head>span,.content-card.card-has-cells .tag-row>.tag){position:relative;overflow:hidden;transition:background-color .18s ease,outline-color .18s ease,box-shadow .18s ease,color .18s ease}
+:is(.stat,.route-card,.dashboard-card,.direct-hub article,.direct-summary>span,.pipeline-row>span,.metric-strip>span,.boss-contact-grid>span,.company-kpi-grid>article,.side-list>button,.candidate-list>article,.company-job-list>button,.similar-list>button,.card-framed,.policy-card,.contact-card,.job-card.card-has-cells .job-card-head,.job-card.card-has-cells .boss-row,.job-card.card-has-cells .job-meta>span,.job-card.card-has-cells .recommend-row>span,.job-card.card-has-cells .tag-row>span,.job-card.card-has-cells .match,.company-card.card-has-cells .company-name-logo,.company-card.card-has-cells .company-card-top>strong,.company-card.card-has-cells .company-direct-row>span,.company-card.card-has-cells .job-meta>span,.company-card.card-has-cells .tag-row>.tag,.category-card.card-has-cells .category-title-box,.category-card.card-has-cells .role-links>button,.content-card.card-has-cells .card-symbol,.content-card.card-has-cells .content-card-head>span,.content-card.card-has-cells .tag-row>.tag)::after{content:"";position:absolute;top:-35%;bottom:-35%;left:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),rgba(255,255,255,.2),transparent);opacity:0;transform:translateX(-140%) skewX(-18deg);pointer-events:none;z-index:1}
+:is(.stat,.route-card,.dashboard-card,.direct-hub article,.direct-summary>span,.pipeline-row>span,.metric-strip>span,.boss-contact-grid>span,.company-kpi-grid>article,.side-list>button,.candidate-list>article,.company-job-list>button,.similar-list>button,.card-framed,.policy-card,.contact-card,.job-card.card-has-cells .job-card-head,.job-card.card-has-cells .boss-row,.job-card.card-has-cells .job-meta>span,.job-card.card-has-cells .recommend-row>span,.job-card.card-has-cells .tag-row>span,.job-card.card-has-cells .match,.company-card.card-has-cells .company-name-logo,.company-card.card-has-cells .company-card-top>strong,.company-card.card-has-cells .company-direct-row>span,.company-card.card-has-cells .job-meta>span,.company-card.card-has-cells .tag-row>.tag,.category-card.card-has-cells .category-title-box,.category-card.card-has-cells .role-links>button,.content-card.card-has-cells .card-symbol,.content-card.card-has-cells .content-card-head>span,.content-card.card-has-cells .tag-row>.tag):hover{background:var(--shine-soft)!important;outline:1px solid var(--shine-border);outline-offset:-1px;box-shadow:0 0 16px var(--glow);color:var(--text);transform:none!important;animation:none!important}
+:is(.stat,.route-card,.dashboard-card,.direct-hub article,.direct-summary>span,.pipeline-row>span,.metric-strip>span,.boss-contact-grid>span,.company-kpi-grid>article,.side-list>button,.candidate-list>article,.company-job-list>button,.similar-list>button,.card-framed,.policy-card,.contact-card,.job-card.card-has-cells .job-card-head,.job-card.card-has-cells .boss-row,.job-card.card-has-cells .job-meta>span,.job-card.card-has-cells .recommend-row>span,.job-card.card-has-cells .tag-row>span,.job-card.card-has-cells .match,.company-card.card-has-cells .company-name-logo,.company-card.card-has-cells .company-card-top>strong,.company-card.card-has-cells .company-direct-row>span,.company-card.card-has-cells .job-meta>span,.company-card.card-has-cells .tag-row>.tag,.category-card.card-has-cells .category-title-box,.category-card.card-has-cells .role-links>button,.content-card.card-has-cells .card-symbol,.content-card.card-has-cells .content-card-head>span,.content-card.card-has-cells .tag-row>.tag):hover::after{animation:cellFlash 1.25s ease both}
+.job-card.card-has-cells:hover,.company-card.card-has-cells:hover,.content-card.card-has-cells:hover,.category-card.card-has-cells:hover{border-color:var(--line)!important;background:var(--panel-2)!important;box-shadow:none!important;transform:none!important;animation:none!important}
+.job-card.card-has-cells:hover::before,.job-card.card-has-cells:hover::after,.company-card.card-has-cells:hover::before,.company-card.card-has-cells:hover::after,.content-card.card-has-cells:hover::before,.content-card.card-has-cells:hover::after,.category-card.card-has-cells:hover::before,.category-card.card-has-cells:hover::after{display:none!important;animation:none!important}
+.job-card.card-has-cells:hover h3,.company-card.card-has-cells:hover h3,.content-card.card-has-cells:hover h3{color:#f4f4f4}
+.category-card.card-has-cells:hover .category-title-box h3{color:#f8fafc}
+.job-card.card-has-cells:hover .salary{color:#ff8a3d}
+.company-card.card-has-cells:hover .card-link{color:var(--shine-a)}
+body.theme-plain .job-card.card-has-cells:hover .salary{color:#ff7a1a}
+body.theme-plain :is(.job-card.card-has-cells,.company-card.card-has-cells,.content-card.card-has-cells,.category-card.card-has-cells):hover{box-shadow:0 6px 18px rgba(31,48,58,.04)!important}
+body.theme-plain :is(.job-card.card-has-cells,.company-card.card-has-cells,.content-card.card-has-cells):hover h3{color:#17212b!important}
+body.theme-plain .category-card.card-has-cells:hover .category-title-box h3{color:#2563eb!important}
+body.theme-plain .company-card.card-has-cells:hover .card-link{color:#2563eb!important}
+@media (prefers-reduced-motion:reduce){:is(.stat,.route-card,.dashboard-card,.direct-hub article,.direct-summary>span,.pipeline-row>span,.metric-strip>span,.boss-contact-grid>span,.company-kpi-grid>article,.side-list>button,.candidate-list>article,.company-job-list>button,.similar-list>button,.card-framed,.policy-card,.contact-card,.job-card.card-has-cells .job-card-head,.job-card.card-has-cells .boss-row,.job-card.card-has-cells .job-meta>span,.job-card.card-has-cells .recommend-row>span,.job-card.card-has-cells .tag-row>span,.job-card.card-has-cells .match,.company-card.card-has-cells .company-name-logo,.company-card.card-has-cells .company-card-top>strong,.company-card.card-has-cells .company-direct-row>span,.company-card.card-has-cells .job-meta>span,.company-card.card-has-cells .tag-row>.tag,.category-card.card-has-cells .category-title-box,.category-card.card-has-cells .role-links>button,.content-card.card-has-cells .card-symbol,.content-card.card-has-cells .content-card-head>span,.content-card.card-has-cells .tag-row>.tag,.job-card.card-has-cells:hover,.company-card.card-has-cells:hover,.content-card.card-has-cells:hover,.category-card.card-has-cells:hover){transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.card-has-cells *::after,.stat::after,.route-card::after,.dashboard-card::after,.direct-hub article::after,.direct-summary>span::after,.pipeline-row>span::after,.metric-strip>span::after,.boss-contact-grid>span::after,.company-kpi-grid>article::after,.side-list>button::after,.candidate-list>article::after,.company-job-list>button::after,.similar-list>button::after,.card-framed::after,.policy-card::after,.contact-card::after{animation:none!important;transition:none!important}}
+.category-card .category-title-box{display:block;min-height:0;margin-bottom:12px;border:0;background:transparent;padding:0;box-shadow:none}
+.category-card .category-title-box h3{text-align:left}
+.category-card .role-links button{border:0;background:rgba(255,255,255,.045);box-shadow:none}
+.category-card .role-links button:hover{border:0;background:rgba(255,255,255,.065);color:var(--shine-b);box-shadow:none;animation:none}
+body.theme-plain .category-card .category-title-box{background:transparent;border:0;box-shadow:none}
+body.theme-plain .category-card .category-title-box h3{color:#17212b}
+body.theme-plain .category-card .role-links button{background:#f2f6f7;border:0;color:#50606c}
+body.theme-plain .category-card .role-links button:hover{background:#eaf4ff;border:0;color:#2563eb;box-shadow:none;animation:none}
+.company-card:hover{border-color:var(--shine-border)!important;background:var(--panel)!important;box-shadow:0 12px 28px var(--glow)!important;transform:translateY(-2px)!important;animation:none!important}
+.company-card:hover::after{display:none!important;animation:none!important}
+.company-card :is(.company-name-logo,.company-card-top>strong,.company-direct-row span,.job-meta span,.tag-row .tag){border:0;box-shadow:none;outline:0}
+.company-card :is(.company-name-logo,.company-card-top>strong,.company-direct-row span,.job-meta span,.tag-row .tag):hover{border:0;box-shadow:none;outline:0;animation:none}
+body.theme-plain .company-card :is(.company-name-logo,.company-card-top>strong,.company-direct-row span,.job-meta span,.tag-row .tag){border:0;box-shadow:none;outline:0}
+body.theme-plain .company-card :is(.company-name-logo,.company-card-top>strong,.company-direct-row span,.job-meta span,.tag-row .tag):hover{border:0;box-shadow:none;outline:0;animation:none}
